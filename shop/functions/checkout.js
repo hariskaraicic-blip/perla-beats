@@ -66,10 +66,16 @@ export async function onRequest(context) {
     } catch (e) { /* Stripe error — fall through to PayPal */ }
   }
 
-  // PayPal (fallback) — always works, no extra config
-  const biz = env.PAYPAL_EMAIL || "emir_p_win@hotmail.com";
+  // PayPal (fallback) — always works
+  // Note: CF Pages returns env vars as "KEY=value" format in some contexts — extract after '='
+  const rawBiz = env.PAYPAL_EMAIL || "";
+  const biz = rawBiz.includes("@") ? rawBiz : (rawBiz.split("=")[1] || "shop@wedocaremusic.com");
   const amt = product.price.toFixed(2);
-  const origin = url.origin || "https://perla-beats.pages.dev";
+  let rawOrigin = env.RETURN_ORIGIN || env.PAYPAL_RETURN_ORIGIN || "";
+  // CF Pages binding returns "KEY=value" in some contexts — extract after '='
+  let origin = rawOrigin;
+  if (origin.includes("=") && !origin.startsWith("http")) origin = origin.split("=")[1] || "https://wdc-shop.pages.dev";
+  if (!origin.startsWith("http")) origin = "https://wdc-shop.pages.dev";
   const u = "https://www.paypal.com/cgi-bin/webscr"
     + "?cmd=_xclick&business=" + encodeURIComponent(biz)
     + "&item_name=" + encodeURIComponent(product.name)

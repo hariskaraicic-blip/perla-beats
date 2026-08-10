@@ -274,7 +274,8 @@ footer .note{margin-top:8px;font-size:.78rem;color:#5a5a5a}
 <section id="kontakt"><div class="wrap contact">
   <h2>Naruči</h2>
   <p class="lead" style="margin:10px auto 0">Pošalji poruku s referencom ili opisom. Odgovaram isti dan.</p>
-  <a href="mailto:emir.p.win@gmail.com?subject=Beat%20narudzba&body=Zdravo%20Emire,%0A%0AZanima%20me:%20%0AReferenca:%20Rok:%20%0A" class="mail">emir.p.win@gmail.com</a>
+  <span id="contact" style="display:none">ZW1pci5wLndpbmBnbWFpbC5jb20=</span>
+  <a href="javascript:void(0)" onclick="window.location.href='mailto:'+atob(document.getElementById('contact').textContent).replace(/@@/g,'@')" class="mail"><span id="mail-text">📧 Kontakt</span></a>
 </div></section>
 
 <footer><div class="wrap">
