@@ -51,9 +51,14 @@ export async function onRequest(context) {
         }),
       });
       const s = await r.json();
-      if (!r.ok) return json({ error: "Stripe greška", detail: s }, 502);
-      return json({ ok: true, checkout_url: s.url, provider: "stripe", amount: product.price + " EUR" });
-    } catch (e) { return json({ error: "Stripe: " + String(e) }, 500); }
+      if (!r.ok) {
+        // Stripe failed — fall through to PayPal fallback
+      } else {
+        return json({ ok: true, checkout_url: s.url, provider: "stripe", amount: product.price + " EUR" });
+      }
+    } catch (e) {
+      // Stripe error — fall through to PayPal fallback
+    }
   }
 
   // PayPal (fallback)

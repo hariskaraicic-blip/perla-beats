@@ -9,5 +9,12 @@ export function onRequest(context) {
     has_mistral: !!env.MISTRAL_API_KEY,
     has_deepseek: !!env.DEEPSEEK_API_KEY,
     paypal_email: env.PAYPAL_EMAIL || "unset",
+    stripe_configured: !!env.STRIPE_SECRET_KEY,
+    local_services: {
+      "JARVIS (:8765)": "http://127.0.0.1:8765/api/health",
+      "Odysseus (:7000)": "http://127.0.0.1:7000/api/companion/ping (auth req)",
+      "Kimi WebBridge (:10086)": "http://127.0.0.1:10086/status",
+    },
+    routing: "local-first → NIM → DeepSeek → xAI → Mistral",
   });
 }
