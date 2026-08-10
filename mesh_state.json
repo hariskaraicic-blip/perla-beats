@@ -1,0 +1,21 @@
+{
+  "goal": "Monetization architect — deploy Stripe+PayPal checkout na we-do-care music shop",
+  "tasks": [
+    {"id": "t1", "owner": "hermes", "status": "done", "result": "PayPal fallback active on production.perla-beats.pages.dev, 9/9 verification passed"},
+    {"id": "t2", "owner": "hermes", "status": "done", "result": "Stripe endpoint arhitektura radi (build 01d318b5 vidi env.STRIPE_SECRET_KEY) — placeholder ključ u .dev.vars"},
+    {"id": "t3", "owner": "hermes", "status": "blocked", "result": "User must set valid sk_live_xxx key in Cloudflare Pages secrets"},
+    {"id": "t4", "owner": "claude", "status": "pending", "result": null},
+    {"id": "t5", "owner": "codex", "status": "pending", "result": null},
+    {"id": "t6", "owner": "kimi-code", "status": "pending", "result": null}
+  ],
+  "rig": "services_up: jarvis:8765, odysseus:7000, kimi-webbridge:10086, ollama:11434",
+  "ledger": "HERMES/CORE/ledger.json -- ukupno_prihod: 0.0 (nula tacka)",
+  "who_owns_what": {
+    "hermes": "orchestration, local rig, Cloudflare deploy, env var management, verification",
+    "claude": "code quality, skill authoring, documentation",
+    "codex": "CI/CD pipeline, GitHub Actions optimization",
+    "kimi-code": "browser automation for content upload/distribute via WebBridge",
+    "hermes-phone": "mobile capture, on-the-go notes via Whisper->Obsidian"
+  },
+  "next_move": "user_must_set_valid_stripe_sk_live_key_in_cloudflare_dashboard"
+}

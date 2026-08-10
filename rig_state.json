@@ -1,0 +1,21 @@
+{
+  "ts": "2026-08-07T23:49:41.920867",
+  "services": {
+    "Odysseus": {
+      "port": 7000,
+      "up": true
+    },
+    "JARVIS": {
+      "port": 8765,
+      "up": true
+    },
+    "Kimi": {
+      "port": 10086,
+      "up": true
+    },
+    "Ollama": {
+      "port": 11434,
+      "up": true
+    }
+  }
+}

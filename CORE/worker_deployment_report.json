@@ -1,0 +1,125 @@
+{
+  "timestamp": "2026-08-10T02:11:34.026688",
+  "checks": [
+    {
+      "name": "Worker registry endpoint",
+      "passed": false,
+      "detail": "Expecting value: line 1 column 1 (char 0)"
+    },
+    {
+      "name": "worker_01 (NIM)",
+      "passed": false,
+      "detail": "HTTP 502"
+    },
+    {
+      "name": "worker_13 (NIM)",
+      "passed": false,
+      "detail": "HTTP 502"
+    },
+    {
+      "name": "worker_14 (NIM)",
+      "passed": false,
+      "detail": "HTTP 502"
+    },
+    {
+      "name": "worker_16 (NIM)",
+      "passed": false,
+      "detail": "HTTP 502"
+    },
+    {
+      "name": "worker_20 (NIM)",
+      "passed": false,
+      "detail": "HTTP 502"
+    },
+    {
+      "name": "No hardcoded NIM keys",
+      "passed": true,
+      "detail": "Found 0 hardcoded keys"
+    },
+    {
+      "name": "Uses env.NVIDIA_API_KEY",
+      "passed": true,
+      "detail": "Environment variable used"
+    },
+    {
+      "name": "Uses env.DEEPSEEK_API_KEY",
+      "passed": true,
+      "detail": "DeepSeek env var used"
+    },
+    {
+      "name": "Uses env.DEEPSEEK_API_KEY_ALT",
+      "passed": true,
+      "detail": "DeepSeek alt key used"
+    },
+    {
+      "name": "Uses env.XAI_API_KEY",
+      "passed": true,
+      "detail": "xAI env var used"
+    },
+    {
+      "name": "Uses env.MISTRAL_API_KEY",
+      "passed": true,
+      "detail": "Mistral env var used"
+    },
+    {
+      "name": "WORKER_CONFIGS present",
+      "passed": true,
+      "detail": "25 worker configs defined"
+    },
+    {
+      "name": "Worker 01 through 25 present",
+      "passed": true,
+      "detail": "All 25 worker IDs in config"
+    },
+    {
+      "name": "Braces balanced",
+      "passed": true,
+      "detail": "193 open / 193 close"
+    },
+    {
+      "name": "Parentheses balanced",
+      "passed": true,
+      "detail": "182 open / 182 close"
+    },
+    {
+      "name": "Worker 04 (xAI) response",
+      "passed": true,
+      "detail": "Got response from worker"
+    },
+    {
+      "name": "Provider identified",
+      "passed": true,
+      "detail": "Provider: nim_fallback"
+    },
+    {
+      "name": "Department registry exists",
+      "passed": true,
+      "detail": "Version 2.0"
+    },
+    {
+      "name": "25 workers in registry",
+      "passed": true,
+      "detail": "Worker count: 25"
+    },
+    {
+      "name": "Provider distribution",
+      "passed": true,
+      "detail": "NIM=14, xAI=6, Mistral=5"
+    },
+    {
+      "name": "All workers have brain_persist",
+      "passed": true,
+      "detail": "All 25 workers have persistent brain"
+    },
+    {
+      "name": "All workers have skills",
+      "passed": true,
+      "detail": "All 25 workers have skills"
+    },
+    {
+      "name": "All workers have auto_load_skills",
+      "passed": true,
+      "detail": "All 25 workers auto-load skills"
+    }
+  ]
+}

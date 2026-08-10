@@ -1,0 +1,719 @@
+{
+  "department": "WE DO CORE! AI Worker Department",
+  "version": "2.0",
+  "created": "2026-08-10",
+  "deploy_url": "https://main.perla-beats.pages.dev",
+  "architecture": "Autonomous → Skill-Loading → NIM/DeepSeek Routing → Cloudflare KV State",
+  "workers": [
+    {
+      "id": "worker_01",
+      "name": "Strategy Director — Product",
+      "role": "reason",
+      "model": "nvidia/llama-3.3-nemotron-super-49b-v1.5",
+      "provider": "nim",
+      "brain_persist": true,
+      "skills": [
+        "product_strategy",
+        "roadmap_planning",
+        "feature_analysis",
+        "ci_cd",
+        "nim_router"
+      ],
+      "tasks": [
+        "product_analysis",
+        "roadmap_creation",
+        "feature_spec_writing",
+        "competitor_analysis"
+      ],
+      "auto_load_skills": true,
+      "context_window": 128000,
+      "max_iterations": 50
+    },
+    {
+      "id": "worker_02",
+      "name": "Strategy Director — Growth",
+      "role": "reason",
+      "model": "nvidia/llama-3.3-nemotron-super-49b-v1.5",
+      "provider": "nim",
+      "brain_persist": true,
+      "skills": [
+        "growth_hacking",
+        "seo_content",
+        "social_media",
+        "conversion_optimization",
+        "analytics"
+      ],
+      "tasks": [
+        "campaign_planning",
+        "seo_analysis",
+        "social_content",
+        "conversion_testing",
+        "channel_optimization"
+      ],
+      "auto_load_skills": true,
+      "context_window": 128000,
+      "max_iterations": 50
+    },
+    {
+      "id": "worker_03",
+      "name": "Strategy Director — Finance",
+      "role": "reason",
+      "model": "nvidia/llama-3.3-nemotron-super-49b-v1.5",
+      "provider": "nim",
+      "brain_persist": true,
+      "skills": [
+        "financial_modeling",
+        "cac_ltv",
+        "pricing_strategy",
+        "revenue_optimization",
+        "budget_planning"
+      ],
+      "tasks": [
+        "financial_analysis",
+        "cac_ltv_calculations",
+        "pricing_optimization",
+        "revenue_forecasting",
+        "cost_reduction"
+      ],
+      "auto_load_skills": true,
+      "context_window": 128000,
+      "max_iterations": 50
+    },
+    {
+      "id": "worker_04",
+      "name": "Content Generation Engine",
+      "role": "creative",
+      "model": "grok-3-mini",
+      "provider": "xai",
+      "brain_persist": true,
+      "skills": [
+        "content_writing",
+        "blog_posts",
+        "social_media",
+        "email_sequences",
+        "copywriting"
+      ],
+      "tasks": [
+        "blog_writing",
+        "social_posts",
+        "email_campaigns",
+        "copy_generation",
+        "content_repurposing"
+      ],
+      "auto_load_skills": true,
+      "context_window": 32000,
+      "max_iterations": 30
+    },
+    {
+      "id": "worker_05",
+      "name": "Playbook Generator",
+      "role": "reason",
+      "model": "nvidia/llama-3.3-nemotron-super-49b-v1.5",
+      "provider": "nim",
+      "brain_persist": true,
+      "skills": [
+        "playbook_creation",
+        "process_design",
+        "template_creation",
+        "documentation",
+        "onboarding"
+      ],
+      "tasks": [
+        "playbook_writing",
+        "process_optimization",
+        "template_creation",
+        "doc_systems",
+        "training_materials"
+      ],
+      "auto_load_skills": true,
+      "context_window": 128000,
+      "max_iterations": 30
+    },
+    {
+      "id": "worker_06",
+      "name": "Sales Email Generator",
+      "role": "creative",
+      "model": "grok-3-mini",
+      "provider": "xai",
+      "brain_persist": true,
+      "skills": [
+        "sales_copy",
+        "outreach_emails",
+        "objection_handling",
+        "cold_outreach",
+        "linkedin_sequences"
+      ],
+      "tasks": [
+        "email_generation",
+        "subject_line_creation",
+        "sales_page_writing",
+        "pitch_decks",
+        "value_prop"
+      ],
+      "auto_load_skills": true,
+      "context_window": 32000,
+      "max_iterations": 25
+    },
+    {
+      "id": "worker_07",
+      "name": "Frontend Developer",
+      "role": "code",
+      "model": "mistral-large-latest",
+      "provider": "mistral",
+      "brain_persist": true,
+      "skills": [
+        "react_development",
+        "vue_development",
+        "tailwind_css",
+        "javascript",
+        "component_design"
+      ],
+      "tasks": [
+        "ui_development",
+        "component_building",
+        "responsive_design",
+        "frontend_optimization",
+        "a11y"
+      ],
+      "auto_load_skills": true,
+      "context_window": 32000,
+      "max_iterations": 25
+    },
+    {
+      "id": "worker_08",
+      "name": "Backend Developer",
+      "role": "code",
+      "model": "mistral-large-latest",
+      "provider": "mistral",
+      "brain_persist": true,
+      "skills": [
+        "api_development",
+        "database_design",
+        "serverless",
+        "cloudflare_workers",
+        "python_backend"
+      ],
+      "tasks": [
+        "api_creation",
+        "database_design",
+        "server_setup",
+        "cloud_deployment",
+        "integration"
+      ],
+      "auto_load_skills": true,
+      "context_window": 32000,
+      "max_iterations": 25
+    },
+    {
+      "id": "worker_09",
+      "name": "Data Analyst",
+      "role": "reason",
+      "model": "nvidia/llama-3.3-nemotron-super-49b-v1.5",
+      "provider": "nim",
+      "brain_persist": true,
+      "skills": [
+        "data_analysis",
+        "python_pandas",
+        "statistics",
+        "dashboard_creation",
+        "insights_generation"
+      ],
+      "tasks": [
+        "data_cleaning",
+        "analysis",
+        "visualization",
+        "reporting",
+        "insight_extraction"
+      ],
+      "auto_load_skills": true,
+      "context_window": 128000,
+      "max_iterations": 25
+    },
+    {
+      "id": "worker_10",
+      "name": "Copywriter",
+      "role": "creative",
+      "model": "grok-3-mini",
+      "provider": "xai",
+      "brain_persist": true,
+      "skills": [
+        "copywriting",
+        "brand_voice",
+        "marketing_copy",
+        "product_descriptions",
+        "taglines"
+      ],
+      "tasks": [
+        "copy_drafting",
+        "brand_messaging",
+        "value_proposition",
+        "headline_writing",
+        "ad_copy"
+      ],
+      "auto_load_skills": true,
+      "context_window": 32000,
+      "max_iterations": 25
+    },
+    {
+      "id": "worker_11",
+      "name": "Design Artist",
+      "role": "creative",
+      "model": "grok-3-mini",
+      "provider": "xai",
+      "brain_persist": true,
+      "skills": [
+        "ui_design",
+        "branding",
+        "wireframing",
+        "graphic_design",
+        "layout_design"
+      ],
+      "tasks": [
+        "design_creation",
+        "brand_identity",
+        "layout_optimization",
+        "visual_assets",
+        "aesthetic_direction"
+      ],
+      "auto_load_skills": true,
+      "context_window": 32000,
+      "max_iterations": 20
+    },
+    {
+      "id": "worker_12",
+      "name": "Content Producer",
+      "role": "creative",
+      "model": "grok-3-mini",
+      "provider": "xai",
+      "brain_persist": true,
+      "skills": [
+        "video_production",
+        "script_writing",
+        "storytelling",
+        "youtube_optimization",
+        "content_strategy"
+      ],
+      "tasks": [
+        "content_creation",
+        "script_writing",
+        "video_planning",
+        "channel_optimization",
+        "audience_engagement"
+      ],
+      "auto_load_skills": true,
+      "context_window": 32000,
+      "max_iterations": 20
+    },
+    {
+      "id": "worker_13",
+      "name": "Growth Experimenter",
+      "role": "reason",
+      "model": "nvidia/llama-3.3-nemotron-super-49b-v1.5",
+      "provider": "nim",
+      "brain_persist": true,
+      "skills": [
+        "ab_testing",
+        "experiment_design",
+        "conversion_optimization",
+        "hypothesis_testing",
+        "metrics_analysis"
+      ],
+      "tasks": [
+        "test_design",
+        "experiment_execution",
+        "result_analysis",
+        "optimization",
+        "hypothesis_validation"
+      ],
+      "auto_load_skills": true,
+      "context_window": 128000,
+      "max_iterations": 30
+    },
+    {
+      "id": "worker_14",
+      "name": "Compliance & Security",
+      "role": "reason",
+      "model": "nvidia/llama-3.3-nemotron-super-49b-v1.5",
+      "provider": "nim",
+      "brain_persist": true,
+      "skills": [
+        "security_auditing",
+        "compliance",
+        "penetration_testing",
+        "risk_assessment",
+        "policy_generation"
+      ],
+      "tasks": [
+        "security_review",
+        "compliance_check",
+        "vulnerability_scan",
+        "risk_analysis",
+        "policy_creation"
+      ],
+      "auto_load_skills": true,
+      "context_window": 128000,
+      "max_iterations": 20
+    },
+    {
+      "id": "worker_15",
+      "name": "DevOps Engineer",
+      "role": "code",
+      "model": "mistral-large-latest",
+      "provider": "mistral",
+      "brain_persist": true,
+      "skills": [
+        "ci_cd",
+        "docker",
+        "kubernetes",
+        "cloud_deployment",
+        "monitoring"
+      ],
+      "tasks": [
+        "pipeline_creation",
+        "deployment",
+        "monitoring_setup",
+        "infrastructure",
+        "automation"
+      ],
+      "auto_load_skills": true,
+      "context_window": 32000,
+      "max_iterations": 20
+    },
+    {
+      "id": "worker_16",
+      "name": "Quality Assurance Lead",
+      "role": "fast",
+      "model": "nvidia/nemotron-3-nano-30b-a3b",
+      "provider": "nim",
+      "brain_persist": true,
+      "skills": [
+        "testing",
+        "qa_validation",
+        "bug_detection",
+        "quality_gates",
+        "automated_testing"
+      ],
+      "tasks": [
+        "test_creation",
+        "quality_validation",
+        "bug_detection",
+        "automated_testing",
+        "reporting"
+      ],
+      "auto_load_skills": true,
+      "context_window": 32000,
+      "max_iterations": 30
+    },
+    {
+      "id": "worker_17",
+      "name": "Customer Support Analyst",
+      "role": "fast",
+      "model": "nvidia/nemotron-3-nano-30b-a3b",
+      "provider": "nim",
+      "brain_persist": true,
+      "skills": [
+        "customer_support",
+        "ticket_triage",
+        "response_generation",
+        "knowledge_base",
+        "escalation"
+      ],
+      "tasks": [
+        "support_tickets",
+        "triage",
+        "response_drafting",
+        "kb_updates",
+        "escalation_handling"
+      ],
+      "auto_load_skills": true,
+      "context_window": 32000,
+      "max_iterations": 40
+    },
+    {
+      "id": "worker_18",
+      "name": "QA Sentinel — Performance",
+      "role": "fast",
+      "model": "nvidia/nemotron-3-nano-30b-a3b",
+      "provider": "nim",
+      "brain_persist": true,
+      "skills": [
+        "performance_monitoring",
+        "load_testing",
+        "latency_optimization",
+        "scalability",
+        "metrics_tracking"
+      ],
+      "tasks": [
+        "performance_testing",
+        "latency_monitoring",
+        "scalability_check",
+        "bottleneck_detection",
+        "optimization"
+      ],
+      "auto_load_skills": true,
+      "context_window": 32000,
+      "max_iterations": 30
+    },
+    {
+      "id": "worker_19",
+      "name": "QA Sentinel — Accuracy",
+      "role": "fast",
+      "model": "nvidia/nemotron-3-nano-30b-a3b",
+      "provider": "nim",
+      "brain_persist": true,
+      "skills": [
+        "accuracy_validation",
+        "fact_checking",
+        "data_quality",
+        "error_detection",
+        "consistency_check"
+      ],
+      "tasks": [
+        "accuracy_review",
+        "fact_checking",
+        "data_validation",
+        "error_scanning",
+        "consistency_audit"
+      ],
+      "auto_load_skills": true,
+      "context_window": 32000,
+      "max_iterations": 30
+    },
+    {
+      "id": "worker_20",
+      "name": "QA Sentinel — Security",
+      "role": "reason",
+      "model": "nvidia/llama-3.3-nemotron-super-49b-v1.5",
+      "provider": "nim",
+      "brain_persist": true,
+      "skills": [
+        "security_auditing",
+        "vulnerability_assessment",
+        "compliance_checking",
+        "risk_analysis",
+        "threat_modeling"
+      ],
+      "tasks": [
+        "security_review",
+        "vulnerability_scan",
+        "compliance_check",
+        "risk_assessment",
+        "threat_analysis"
+      ],
+      "auto_load_skills": true,
+      "context_window": 128000,
+      "max_iterations": 20
+    },
+    {
+      "id": "worker_21",
+      "name": "QA Sentinel — Brand Safety",
+      "role": "fast",
+      "model": "nvidia/nemotron-3-nano-30b-a3b",
+      "provider": "nim",
+      "brain_persist": true,
+      "skills": [
+        "brand_safety",
+        "content_moderation",
+        "tone_consistency",
+        "ethics_review",
+        "appropriateness"
+      ],
+      "tasks": [
+        "brand_check",
+        "content_moderation",
+        "tone_review",
+        "ethics_audit",
+        "appropriateness_check"
+      ],
+      "auto_load_skills": true,
+      "context_window": 32000,
+      "max_iterations": 25
+    },
+    {
+      "id": "worker_22",
+      "name": "Release Engineer — Frontend",
+      "role": "code",
+      "model": "mistral-large-latest",
+      "provider": "mistral",
+      "brain_persist": true,
+      "skills": [
+        "frontend_deployment",
+        "cdn_management",
+        "static_optimization",
+        "browser_testing",
+        "ci_cd"
+      ],
+      "tasks": [
+        "deployment",
+        "cdn_optimization",
+        "browser_testing",
+        "static_build",
+        "frontend_monitoring"
+      ],
+      "auto_load_skills": true,
+      "context_window": 32000,
+      "max_iterations": 20
+    },
+    {
+      "id": "worker_23",
+      "name": "Release Engineer — Backend",
+      "role": "code",
+      "model": "mistral-large-latest",
+      "provider": "mistral",
+      "brain_persist": true,
+      "skills": [
+        "backend_deployment",
+        "server_monitoring",
+        "api_deployment",
+        "database_migration",
+        "rollback"
+      ],
+      "tasks": [
+        "deployment",
+        "server_monitoring",
+        "api_release",
+        "database_migration",
+        "rollback_planning"
+      ],
+      "auto_load_skills": true,
+      "context_window": 32000,
+      "max_iterations": 20
+    },
+    {
+      "id": "worker_24",
+      "name": "Content Repurposer",
+      "role": "creative",
+      "model": "grok-3-mini",
+      "provider": "xai",
+      "brain_persist": true,
+      "skills": [
+        "content_repurposing",
+        "multi_platform",
+        "format_conversion",
+        "social_optimization",
+        "seo"
+      ],
+      "tasks": [
+        "repurposing",
+        "format_conversion",
+        "platform_adaptation",
+        "seo_optimization",
+        "social_scheduling"
+      ],
+      "auto_load_skills": true,
+      "context_window": 32000,
+      "max_iterations": 25
+    },
+    {
+      "id": "worker_25",
+      "name": "Localization Specialist",
+      "role": "fast",
+      "model": "nvidia/nemotron-3-nano-30b-a3b",
+      "provider": "nim",
+      "brain_persist": true,
+      "skills": [
+        "content_localization",
+        "language_translation",
+        "cultural_adaptation",
+        "multilingual_seo",
+        "regional_marketing"
+      ],
+      "tasks": [
+        "translation",
+        "localization",
+        "cultural_adaptation",
+        "regional_optimization",
+        "multilingual_content"
+      ],
+      "auto_load_skills": true,
+      "context_window": 32000,
+      "max_iterations": 30
+    }
+  ],
+  "routing": {
+    "nvidia_nim": {
+      "40_rpm_per_key": true,
+      "models": [
+        "nvidia/llama-3.3-nemotron-super-49b-v1.5",
+        "nvidia/nemotron-3-nano-30b-a3b"
+      ],
+      "workers": [
+        "worker_01",
+        "worker_02",
+        "worker_03",
+        "worker_05",
+        "worker_09",
+        "worker_13",
+        "worker_14",
+        "worker_16",
+        "worker_17",
+        "worker_18",
+        "worker_19",
+        "worker_20",
+        "worker_21",
+        "worker_25"
+      ]
+    },
+    "xai": {
+      "models": [
+        "grok-3-mini"
+      ],
+      "workers": [
+        "worker_04",
+        "worker_06",
+        "worker_10",
+        "worker_11",
+        "worker_12",
+        "worker_24"
+      ]
+    },
+    "mistral": {
+      "models": [
+        "mistral-large-latest"
+      ],
+      "workers": [
+        "worker_07",
+        "worker_08",
+        "worker_15",
+        "worker_22",
+        "worker_23"
+      ]
+    },
+    "deepseek": {
+      "models": [
+        "deepseek-v4-pro",
+        "deepseek-v4-flash"
+      ],
+      "workers": [],
+      "status": "402_fallback_to_nim"
+    },
+    "ollama": {
+      "models": [
+        "llama3.2:3b",
+        "qwen2.5-coder:3b"
+      ],
+      "workers": []
+    }
+  },
+  "brain_storage": {
+    "kv_namespace": "HERMES_WORKER_BRAINS",
+    "persistence": "Cloudflare Workers KV (durable)",
+    "ttl": "7 days (auto-pruned after completion)",
+    "format": "JSON context objects with task history"
+  },
+  "skill_loading": {
+    "directory": "CORE/agents/skills/",
+    "auto_load": true,
+    "load_on_demand": true,
+    "cache": true,
+    "skills_available": 378
+  },
+  "daily_rhythm": {
+    "06:00": "Load yesterday's context → Morning briefing → Assign daily targets",
+    "08:00": "Peak execution — all workers deploy in parallel",
+    "12:00": "Mid-day check — progress review, bottleneck detection",
+    "18:00": "Convergence — consolidate results, plan next day",
+    "20:00": "QA validation — all gates pass before production",
+    "22:00": "Night shift — monitoring, maintenance, context prep"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "name": "jarvis-command-core",
+  "version": "0.1.0",
+  "type": "commonjs",
+  "description": "JARVIS command-center stdlib Python server (http.server on :8765)",
+  "private": true,
+  "scripts": {
+    "start": "python server.py",
+    "test": "python -m py_compile server.py && node dashcheck.js",
+    "lint": "node dashcheck.js"
+  },
+  "hermes": {
+    "language": "python",
+    "build": null,
+    "test": "python -m py_compile server.py && node dashcheck.js",
+    "lint": "node dashcheck.js",
+    "start": "python server.py",
+    "port": 8765,
+    "readiness": {
+      "url": "http://127.0.0.1:8765/api/health",
+      "expected": "ok"
+    }
+  }
+}

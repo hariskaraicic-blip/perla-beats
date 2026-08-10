@@ -1,0 +1,192 @@
+{
+  "brand": "We Do Core!",
+  "umbrella": "We Do Care! — ATLANTIDA HExHe_01 Inc",
+  "agent": "HexHe 1 (beta)",
+  "version": "1.0",
+  "services": {
+    "odysseus": {
+      "name": "Odysseus",
+      "role": "lokalni AI core - glavni mozak",
+      "port": 7000,
+      "health_path": "/api/health",
+      "healthy_codes": [
+        200,
+        302
+      ],
+      "token_id": "edc1f130",
+      "token_name": "hermes-codex-bridge",
+      "start_cmd": "python \"C:/Users/DT User/projects/active/odysseus/app.py\"",
+      "critical": true
+    },
+    "jarvis": {
+      "name": "JARVIS Command Core",
+      "role": "dashboard i puls sistema",
+      "port": 8765,
+      "health_path": "/",
+      "healthy_codes": [
+        200
+      ],
+      "start_cmd": "python \"C:/AI/Projects/AIOS/server.py\"",
+      "critical": true,
+      "note": "PAZI: ThreadingHTTPServer, NE ThreadingTCPServer - taj razred ne postoji"
+    },
+    "kimi": {
+      "name": "Kimi WebBridge",
+      "role": "kontrola pravog browsera",
+      "port": 10086,
+      "health_path": "/",
+      "healthy_codes": [
+        200,
+        404
+      ],
+      "start_cmd": "kimi-webbridge.exe start",
+      "critical": false
+    },
+    "ollama": {
+      "name": "Ollama",
+      "role": "lokalni LLM server",
+      "port": 11434,
+      "health_path": "/api/tags",
+      "healthy_codes": [
+        200
+      ],
+      "start_cmd": "ollama serve",
+      "critical": true,
+      "models": [
+        "llama3.2:3b",
+        "qwen2.5-coder:3b"
+      ]
+    }
+  },
+  "routing": {
+    "kod": "ollama:qwen2.5-coder:3b",
+    "tekst": "ollama:llama3.2:3b",
+    "stihovi": "ollama:llama3.2:3b",
+    "browser": "kimi",
+    "fajlovi": "hermes-cli",
+    "disk": "hermes-cli",
+    "rezonovanje": "nim:nvidia/llama-3.3-nemotron-super-49b-v1.5",
+    "ideje-u-hodu": "telefon-mistral",
+    "audio": "comfyui-kvota-pa-fl-studio",
+    "brzi-upit": "nim:nvidia/nemotron-3-nano-30b-a3b",
+    "tesko-rezonovanje": "nim:meta/llama-3.3-70b-instruct"
+  },
+  "hardware": {
+    "gpu": "NVIDIA GeForce GT 1030 4GB",
+    "max_local_model": "3B",
+    "display": "Lenovo L2251pwD (DisplayPort)"
+  },
+  "disks": {
+    "C": "radni prostor - samo neophodno",
+    "G": "LIČNO (emir.p.win@gmail.com, 15 GB kvota) — SAMO mali fajlovi, mail, dokumenti. NIŠTA veliko ne smije pasti ovdje",
+    "H": "RADNI HUB (emirperla96@gmail.com, 5 TB) — svi projekti, beatovi, AI, CORE, backup. Ovdje ide SVE veliko"
+  },
+  "accounts_google": {
+    "licno": {
+      "email": "emir.p.win@gmail.com",
+      "disk": "G:",
+      "kvota": "15 GB",
+      "uloga": "lično, mail, lagano",
+      "dijeljeno_od_hub": "vidi notsure-backup i ostale share-ane foldere u 'Shared with me'"
+    },
+    "radni_hub": {
+      "email": "emirperla96@gmail.com",
+      "disk": "H:",
+      "kvota": "5 TB",
+      "uloga": "sve veliko, projekti, AI, backup",
+      "napomena": "glavni radni nalog. Sve veliko ide OVDJE, nikad na G:."
+    },
+    "veza": {
+      "tip": "folder sharing (nema merge naloga — Google to ne dozvoljava)",
+      "pravilo": "hub (H:) kreira folder i share-a ga ka ličnom (G:) s Editor dozvolom. Fajlovi troše kvotu hub-a, ne ličnog.",
+      "korist": "lični nalog dobija pristup svim projektima a da mu ne jede 15 GB"
+    },
+    "poznat_problem": {
+      "folder": "notsure",
+      "simptom": "Drive briše fajlove ('removed because you don't have permission to add files to notsure')",
+      "uzrok": "pokvarene naslijeđene permisije — vlasnik jesi (is_owner:1) ali blokirano dodavanje",
+      "rjesenje": "ne popravljati taj folder — napraviti NOVI čist folder na H: i share-ati ga; stari notsure obrisati",
+      "zabrana": "NIKAD ne spremati velike fajlove u G:/notsure (15 GB kvota + pokvarena dozvola)"
+    }
+  },
+  "hard_limits": [
+    "Sandbox NE MOZE pisati na H: - korisnik radi robocopy u pravom cmd.exe",
+    "GT 1030 4GB - modeli preko 3B ne rade lokalno",
+    "Comfy free kvota potrosena",
+    "Nema budzeta - samo besplatno"
+  ],
+  "nvidia_nim": {
+    "base_url": "https://integrate.api.nvidia.com/v1",
+    "api_key": "env:NVIDIA_API_KEY (verified working)",
+    "catalog_key": "nvapi-Lc_jSM9wBDmlZibVbXApw... (build.nvidia.com, catalog only)",
+    "tier": "free (40 RPM)",
+    "verified": "2026-08-10",
+    "verified_working": {
+      "nvidia/llama-3.3-nemotron-super-49b-v1.5": "9.6s - bosanski odličan",
+      "nvidia/nemotron-3-nano-30b-a3b": "0.6s - brz za rutinu",
+      "nvidia/nv-embedqa-mistral-7b-v2": "embeddings working",
+      "nvidia/riva-translate-4b-instruct-v2": "23 jezika prevođenje",
+      "nvidia/nvclip": "vision analysis working"
+    },
+    "routing": {
+      "reason": "nim:nvidia/llama-3.3-nemotron-super-49b-v1.5",
+      "fast": "nim:nvidia/nemotron-3-nano-30b-a3b",
+      "analysis": "nim:meta/llama-3.3-70b-instruct (fallback to reason)",
+      "kod": "mistral:mistral-large-latest",
+      "stihovi": "mistral:mistral-large-latest",
+      "embed": "nim:nvidia/nv-embedqa-mistral-7b-v2",
+      "translate": "nim:nvidia/riva-translate-4b-instruct-v2",
+      "vision": "nim:nvidia/nvclip"
+    }
+  },
+  "accounts": {
+    "nvidia": {
+      "email": "emir.p.win@gmail.com",
+      "display_name": "Emir Perla",
+      "forum_username": "emir.p.win",
+      "org": "selfeducated",
+      "industry": "HPC / Scientific Computing",
+      "program": "NVIDIA Developer Program",
+      "membership_id": "19059680",
+      "created": "2026-07-28",
+      "login": "Google (linked 2026-08-05)",
+      "portals": [
+        "build.nvidia.com",
+        "ngc.nvidia.com",
+        "forums.developer.nvidia.com"
+      ],
+      "tier": "free — 40 RPM, bez naplate po tokenu",
+      "napomena": "Isti nalog vazi za build.nvidia.com API, NGC i forume. Ključevi se NE cuvaju ovdje."
+    }
+  },
+  "service_providers": {
+    "deepseek": {
+      "base_url": "https://api.deepseek.com/v1",
+      "keys": {
+        "env_key": "from .env (DEEPSEEK_API_KEY)",
+        "chat_key": "user-provided (balance: 0)"
+      },
+      "status": {
+        "env_key": "Authenticated ✓ | Balance: ✗ 402",
+        "chat_key": "Authenticated ✓ | Balance: ✗ 402"
+      },
+      "models": {
+        "v4-flash": "Fast, cost-efficient reasoning model",
+        "v4-pro": "Advanced reasoning with tool use",
+        "chat": "General conversation model (legacy)"
+      },
+      "routing": {
+        "reason": "deepseek:v4-pro (fallback: nvidia/super-49b)",
+        "fast": "deepseek:v4-flash (fallback: nvidia/nano-30b)",
+        "code": "deepseek:v4-pro (fallback: mistral-large)"
+      },
+      "verified": "2026-08-10",
+      "fallback_chain": [
+        "nvidia_nim",
+        "mistral",
+        "xai_grok",
+        "ollama_local"
+      ]
+    }
+  }
+}

@@ -1,0 +1,18 @@
+# Env vars — nikad u git
+.env
+.dev.vars
+*.local
+
+# Logs
+*.log
+.wrangler/logs/
+
+# Beatovi — veliki fajlovi, nije deo repo-a
+shop/beats/
+
+# Arhiva — ne povezan sa aktivnim dev-om
+chat_archive/
+
+# OS
+.DS_Store
+Thumbs.db

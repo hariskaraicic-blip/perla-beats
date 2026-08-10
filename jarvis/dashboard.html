@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JARVIS // Command Core</title>
+<style>
+:root{
+  --bg:#000307;--panel:#04070f;--panel2:#070d18;--neon:#00f0ff;--neon2:#ff2bd6;
+  --neon3:#39ff14;--text:#cfeffff0;--muted:#5f7d96;--good:#39ff14;--warn:#ffd400;--bad:#ff2b5e;
+}
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',system-ui,sans-serif;}
+html,body{height:100%;}
+body{background:radial-gradient(1100px 700px at 50% -15%,#06121f 0%,var(--bg) 60%);
+  color:var(--text);min-height:100vh;overflow-x:hidden;}
+#stars{position:fixed;inset:0;z-index:0;pointer-events:none;}
+/* Jarvis core pulse */
+#core{position:fixed;right:26px;bottom:26px;z-index:6;width:96px;height:96px;pointer-events:none;}
+#core .ring{position:absolute;inset:0;border-radius:50%;border:2px solid var(--neon);
+  box-shadow:0 0 18px var(--neon),inset 0 0 18px var(--neon);animation:pulse 2.4s ease-in-out infinite;}
+#core .ring.r2{border-color:var(--neon2);box-shadow:0 0 18px var(--neon2),inset 0 0 18px var(--neon2);
+  animation-delay:.8s;}
+#core .eye{position:absolute;inset:30px;border-radius:50%;background:radial-gradient(circle,var(--neon),#00323a);
+  box-shadow:0 0 24px var(--neon);}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:.7}50%{transform:scale(1.12);opacity:1}}
+.wrap{position:relative;z-index:1;max-width:1280px;margin:0 auto;padding:22px 18px 80px;}
+header{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:6px;}
+.logo{font-size:2.1rem;font-weight:800;letter-spacing:4px;color:var(--neon);
+  text-shadow:0 0 16px var(--neon),0 0 30px rgba(0,240,255,.5);}
+.logo b{color:#fff;}
+.tag{color:var(--muted);font-size:.85rem;}
+.presence{margin:4px 0 18px;display:flex;align-items:center;gap:10px;color:var(--neon3);
+  font-size:.82rem;text-shadow:0 0 10px var(--neon3);}
+.presence .blip{width:8px;height:8px;border-radius:50%;background:var(--neon3);
+  box-shadow:0 0 10px var(--neon3);animation:pulse 1.6s infinite;}
+.hbtn{margin-left:auto;background:linear-gradient(180deg,var(--neon),#007a8a);
+  color:#001016;border:none;padding:10px 18px;border-radius:9px;font-weight:800;cursor:pointer;
+  box-shadow:0 0 18px var(--neon);letter-spacing:1px;}
+.hbtn:hover{filter:brightness(1.15);}
+.hbtn:active{transform:translateY(1px);}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-bottom:18px;}
+.kpi{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid #0a2a3a;
+  border-radius:12px;padding:16px;box-shadow:0 0 14px rgba(0,240,255,.08);}
+.kpi .lbl{color:var(--muted);font-size:.74rem;text-transform:uppercase;letter-spacing:1.5px;}
+.kpi .val{font-size:1.45rem;font-weight:800;margin-top:6px;color:var(--neon);text-shadow:0 0 10px rgba(0,240,255,.4);}
+.kpi .sub{color:var(--muted);font-size:.74rem;margin-top:4px;}
+.bar{height:7px;border-radius:5px;background:#031018;margin-top:9px;overflow:hidden;}
+.bar>span{display:block;height:100%;background:linear-gradient(90deg,var(--neon3),var(--neon));box-shadow:0 0 10px var(--neon);}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;}
+.card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid #0a2a3a;
+  border-radius:14px;padding:18px;box-shadow:0 0 22px rgba(0,240,255,.07);}
+.card h2{font-size:1.02rem;color:var(--neon);margin-bottom:12px;display:flex;align-items:center;gap:8px;
+  text-shadow:0 0 10px rgba(0,240,255,.35);}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--muted);display:inline-block;}
+.dot.on{background:var(--neon3);box-shadow:0 0 9px var(--neon3);}
+.dot.think{background:var(--neon2);box-shadow:0 0 9px var(--neon2);animation:pulse 1.4s infinite;}
+.chip{display:inline-block;font-size:.7rem;color:var(--muted);border:1px solid #10384a;
+  border-radius:20px;padding:2px 9px;margin:0 6px 6px 0;}
+a.link{color:var(--neon);text-decoration:none;}
+ul.clean{list-style:none;}
+ul.clean li{padding:9px 11px;margin:7px 0;border-radius:9px;background:#050b14;
+  border:1px solid #0c3040;display:flex;align-items:center;gap:10px;cursor:pointer;transition:.15s;}
+ul.clean li:hover{border-color:var(--neon);background:#07131f;box-shadow:0 0 14px rgba(0,240,255,.18);transform:translateX(3px);}
+ul.clean li .ic{font-size:1.1rem;}
+ul.clean li .nm{font-weight:600;color:#dffaff;}
+ul.clean li .ca{margin-left:auto;color:var(--muted);font-size:.75rem;}
+.note{color:var(--muted);font-size:.82rem;margin-top:10px;line-height:1.5;}
+footer{margin-top:26px;text-align:center;color:var(--muted);font-size:.78rem;}
+.hidden{display:none;}
+/* Jarvis speech line */
+#jarvisSays{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:6;max-width:80%;
+  background:rgba(4,12,20,.92);border:1px solid var(--neon);border-radius:12px;padding:10px 18px;
+  color:var(--neon);font-size:.86rem;text-shadow:0 0 8px rgba(0,240,255,.4);box-shadow:0 0 22px rgba(0,240,255,.25);
+  opacity:0;transition:.4s;pointer-events:none;}
+#jarvisSays.show{opacity:1;}
+#toast{position:fixed;top:18px;left:50%;transform:translateX(-50%);z-index:7;
+  background:#050b14;border:1px solid var(--neon2);color:#fff;padding:11px 20px;border-radius:10px;
+  box-shadow:0 0 20px rgba(255,43,214,.5);opacity:0;transition:.3s;pointer-events:none;}
+#toast.show{opacity:1;}
+/* Project OS */
+.pos-card{grid-column:1/-1;position:relative;z-index:5;background:linear-gradient(180deg,#0a0f1c,#05080f);border:1px solid #10384a;
+  border-radius:16px;padding:20px;box-shadow:0 0 28px rgba(0,240,255,.12);}
+.pos-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px;}
+.pos-head h2{font-size:1.15rem;color:var(--neon);text-shadow:0 0 12px rgba(0,240,255,.4);}
+.pos-goal{color:var(--neon3);font-size:.86rem;margin-left:auto;}
+.pos-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:16px;}
+.pos-kpi{background:#04090f;border:1px solid #0c3040;border-radius:10px;padding:12px;}
+.pos-kpi .l{color:var(--muted);font-size:.7rem;text-transform:uppercase;letter-spacing:1px;}
+.pos-kpi .v{font-size:1.3rem;font-weight:800;color:var(--neon);margin-top:4px;}
+.pos-actions{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;}
+.pos-btn{background:linear-gradient(180deg,var(--neon),#00808f);color:#001016;border:none;padding:11px 18px;
+  border-radius:9px;font-weight:800;cursor:pointer;box-shadow:0 0 16px var(--neon);letter-spacing:.5px;}
+.pos-btn:hover{filter:brightness(1.15);}
+.pos-btn.exec{background:linear-gradient(180deg,var(--neon3),#1a8a0a);box-shadow:0 0 16px var(--neon3);}
+.pos-btn.money{background:linear-gradient(180deg,var(--neon2),#a01070);box-shadow:0 0 16px var(--neon2);}
+.pos-suggest{background:#04090f;border:1px solid #0c3040;border-radius:10px;padding:14px;margin-bottom:14px;
+  min-height:54px;color:#dffaff;font-size:.9rem;line-height:1.5;}
+.pos-suggest b{color:var(--neon3);}
+.pos-tools{display:flex;gap:8px;flex-wrap:wrap;}
+.tool-btn{background:#070d18;border:1px solid #10384a;color:#cfefff;padding:8px 13px;border-radius:8px;
+  cursor:pointer;font-size:.82rem;transition:.15s;}
+.tool-btn:hover{border-color:var(--neon);box-shadow:0 0 12px rgba(0,240,255,.2);}
+.pos-log{margin-top:12px;font-size:.78rem;color:var(--muted);max-height:160px;overflow:auto;}
+.pos-log div{padding:4px 0;border-bottom:1px solid #0a2030;}
+/* JARVIS VOICE (NeMo) */
+.voice-card{grid-column:1/-1;position:relative;z-index:5;background:linear-gradient(180deg,#0c0a1c,#05060f);border:1px solid #3a2080;
+  border-radius:16px;padding:20px;box-shadow:0 0 28px rgba(157,43,214,.18);}
+.voice-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px;}
+.voice-head h2{font-size:1.15rem;color:var(--neon2);text-shadow:0 0 12px rgba(255,43,214,.4);}
+.voice-orb{width:18px;height:18px;border-radius:50%;background:var(--neon2);box-shadow:0 0 14px var(--neon2);}
+.voice-orb.on{animation:pulse 1.2s infinite;background:var(--neon3);box-shadow:0 0 14px var(--neon3);}
+.voice-status{color:var(--muted);font-size:.82rem;margin-left:auto;}
+.voice-actions{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;}
+.voice-btn{background:linear-gradient(180deg,var(--neon2),#9a1070);color:#fff;border:none;padding:11px 18px;
+  border-radius:9px;font-weight:800;cursor:pointer;box-shadow:0 0 16px var(--neon2);letter-spacing:.5px;}
+.voice-btn:hover{filter:brightness(1.15);}
+.voice-btn.ghost{background:#1a0f2e;border:1px solid #3a2080;color:#cfefff;box-shadow:none;}
+.voice-box{background:#04040a;border:1px solid #2a1860;border-radius:10px;padding:14px;color:#e8dfff;
+  font-size:.9rem;line-height:1.5;min-height:54px;white-space:pre-wrap;}
+.voice-box .you{color:var(--neon3);}
+.voice-box .jar{color:var(--neon2);}
+.voice-hint{color:var(--muted);font-size:.74rem;margin-top:8px;}</style>
+
+<!-- Atlantida Premium — Soul Edition theme (atlantida-premium-soul.yaml) -->
+<style id="soul-theme" hidden>
+/* ═══════════════════════════════════════════
+ ATLANTIDA PREMIUM — SOUL EDITION
+ Sentient Command Center Styles
+ ═══════════════════════════════════════════ */
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Share+Tech+Mono&family=JetBrains+Mono:wght@400;500;700&display=swap');
+:root{
+--soul-active:#38bdf8;--soul-thinking:#a78bfa;--soul-executing:#34d399;
+--soul-warning:#fbbf24;--soul-critical:#f43f5e;--soul-idle:#64748b;
+--soul-bg:#030712;--soul-panel:#0f172a;--soul-foreground:#e2e8f0;
+--soul-glow:.15;
+}
+:root[data-theme="soul"] body::before{
+content:"";position:fixed;inset:0;pointer-events:none;z-index:1000;
+background:repeating-linear-gradient(to bottom,transparent 0,transparent 2px,
+  rgba(56,189,248,.02) 2px,rgba(56,189,248,.02) 4px);
+mix-blend-mode:screen;animation:scanlineDrift 20s linear infinite;
+}
+@keyframes scanlineDrift{0%{transform:translateY(0)}100%{transform:translateY(4px)}}
+:root[data-theme="soul"] body::after{
+content:"";position:fixed;inset:0;pointer-events:none;z-index:999;opacity:.03;
+background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+mix-blend-mode:overlay;
+}
+[data-component="card"]{position:relative;overflow:hidden}
+[data-component="card"]::before{
+content:"";position:absolute;top:0;left:-100%;width:100%;height:1px;
+background:linear-gradient(90deg,transparent,var(--soul-active),transparent);
+animation:dataStream 4s ease-in-out infinite;
+}
+[data-component="card"]::after{
+content:"";position:absolute;bottom:0;right:0;width:30px;height:30px;
+background:linear-gradient(135deg,transparent 50%,rgba(56,189,248,.15) 50%);
+clip-path:polygon(100% 0,100% 100%,0 100%);
+}
+@keyframes dataStream{0%{left:-100%}50%,100%{left:100%}}
+[data-component="card"]:hover::before{
+animation-duration:1.5s;
+background:linear-gradient(90deg,transparent,var(--soul-active),var(--soul-thinking),transparent);
+}
+/* ─── Live Pulse Indicator ─── */
+.soul-pulse{width:8px;height:8px;border-radius:50%;position:relative;display:inline-block}
+.soul-pulse::before,.soul-pulse::after{content:"";position:absolute;inset:0;border-radius:50%;background:currentColor}
+.soul-pulse::before{animation:soulPulse 2s ease-out infinite}
+.soul-pulse::after{animation:soulPulse 2s ease-out infinite .5s}
+@keyframes soulPulse{0%{transform:scale(1);opacity:.8}100%{transform:scale(3);opacity:0}}
+.soul-pulse.thinking{color:var(--soul-thinking)}.soul-pulse.thinking::before,
+.soul-pulse.thinking::after{animation-duration:1.2s}
+.soul-pulse.executing{color:var(--soul-executing)}.soul-pulse.executing::before,
+.soul-pulse.executing::after{animation-duration:.6s}
+.soul-pulse.speaking{color:var(--soul-active)}.soul-pulse.speaking::before,
+.soul-pulse.speaking::after{animation-duration:.4s}
+.soul-pulse.critical{color:var(--soul-critical)}.soul-pulse.critical::before,
+.soul-pulse.critical::after{animation-duration:.3s}
+/* ─── Agent Presence Orbs ─── */
+.agent-orb{width:36px;height:36px;border-radius:50%;position:relative;display:flex;
+align-items:center;justify-content:center;
+background:linear-gradient(135deg,rgba(56,189,248,.2),rgba(129,140,248,.1));
+border:1px solid rgba(56,189,248,.3);
+box-shadow:0 0 15px rgba(56,189,248,calc(var(--soul-glow)*.5));
+transition:all .3s ease}
+.agent-orb:hover{transform:scale(1.1);box-shadow:0 0 25px rgba(56,189,248,.3);
+border-color:rgba(56,189,248,.6)}
+.agent-orb.active{animation:orbBreathe 3s ease-in-out infinite}
+@keyframes orbBreathe{0%,100%{box-shadow:0 0 15px rgba(56,189,248,.2)}
+50%{box-shadow:0 0 25px rgba(56,189,248,.4)}}
+/* ─── Kinetic Data Lines ─── */
+.data-line{height:2px;background:linear-gradient(90deg,transparent,var(--soul-active),transparent);
+position:relative;overflow:hidden}
+.data-line::after{
+content:"";position:absolute;top:0;left:-20%;width:20%;height:100%;
+background:linear-gradient(90deg,transparent,rgba(255,255,255,.4),transparent);
+animation:dataShoot 3s linear infinite}
+@keyframes dataShoot{0%{left:-20%}100%{left:120%}}
+/* ─── Terminal Soul Feed ─── */
+.soul-feed{font-family:'Share Tech Mono',monospace;font-size:12px;line-height:1.8;color:rgba(226,232,240,.7)}
+.soul-feed .timestamp{color:var(--soul-idle);margin-right:8px}
+.soul-feed .agent-tag{color:var(--soul-thinking);margin-right:6px}
+.soul-feed .action-tag{color:var(--soul-executing)}
+.soul-feed .value-tag{color:var(--soul-active)}
+/* ─── Glitch Text on Hover ─── */
+.soul-glitch:hover{animation:textGlitch .3s ease}
+@keyframes textGlitch{0%{text-shadow:2px 0 var(--soul-critical),-2px 0 var(--soul-active)}
+25%{text-shadow:-2px 0 var(--soul-critical),2px 0 var(--soul-active)}
+50%{text-shadow:2px 2px var(--soul-critical),-2px -2px var(--soul-active)}
+75%{text-shadow:-1px 2px var(--soul-critical),1px -2px var(--soul-active)}
+100%{text-shadow:none}}
+/* ─── Scrollbar Soul ─── */
+[data-theme="soul"]::-webkit-scrollbar{width:4px;height:4px}
+[data-theme="soul"]::-webkit-scrollbar-track{background:rgba(3,7,18,.5)}
+[data-theme="soul"]::-webkit-scrollbar-thumb{background:rgba(56,189,248,.25);border-radius:2px}
+[data-theme="soul"]::-webkit-scrollbar-thumb:hover{background:rgba(56,189,248,.55)}
+[data-theme="soul"]::selection{background:rgba(56,189,248,.25);color:#fff}
+/* ─── Button Holographic Shine ─── */
+[data-component="button"]{position:relative;overflow:hidden}
+[data-component="button"]::before{
+content:"";position:absolute;top:0;left:-100%;width:100%;height:100%;
+background:linear-gradient(90deg,transparent,rgba(255,255,255,.1),transparent);
+transition:left .5s ease}
+[data-component="button"]:hover::before{left:100%}
+/* ─── Table Row Soul ─── */
+[data-component="table"] tr{position:relative}
+[data-component="table"] tr::before{
+content:"";position:absolute;left:0;top:50%;transform:translateY(-50%);
+width:3px;height:0;background:var(--soul-active);transition:height .25s ease}
+[data-component="table"] tr:hover::before{height:60%}
+/* ─── Header Status Bar ─── */
+.soul-status-bar{display:flex;align-items:center;gap:16px;padding:6px 16px;
+background:linear-gradient(90deg,rgba(56,189,248,.05),transparent);
+border-left:2px solid var(--soul-active);font-family:'Share Tech Mono',monospace;
+font-size:11px;letter-spacing:.08em}
+.soul-status-bar .metric{display:flex;align-items:center;gap:6px}
+.soul-status-bar .metric-value{color:var(--soul-active);font-weight:700}
+@media (max-width:768px){
+[data-component="card"]{clip-path:none;border-radius:4px}
+.soul-status-bar{flex-wrap:wrap;gap:8px}
+}
+</style>
+
+<!-- Atlantida Sonic Architect — Studio Command theme -->
+<style id="studio-theme" hidden>
+  /*═══════════════════════════════════════════
+     SONIC ARCHITECT — WARM ANALOG STUDIO THEME
+     ═══════════════════════════════════════════*/
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap');
+  :root{
+    --sa-amber:#fbbf24;--sa-purple:#a78bfa;--sa-green:#34d399;--sa-orange:#fb923c;
+    --sa-red:#ef4444;--sa-warm:#78716c;--sa-bg:#0c0a09;--sa-panel:#1c1917;--sa-fg:#f5f5f4;
+  }
+  :root[data-theme="studio"] body::after{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:999;opacity:.025;
+    background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    mix-blend-mode:overlay;
+  }
+  :root[data-theme="studio"] body::before{
+    content:"";position:fixed;bottom:0;left:0;right:0;height:3px;pointer-events:none;z-index:1000;
+    background:linear-gradient(90deg,var(--sa-red) 0,var(--sa-orange) 20%,var(--sa-amber) 40%,var(--sa-green) 60%,var(--sa-purple) 80%,var(--sa-amber) 100%);
+    opacity:.4;box-shadow:0 -2px 20px rgba(251,191,36,.15);
+  }
+  [data-component="card"]{position:relative;overflow:hidden}
+  [data-component="card"]::before{
+    content:"";position:absolute;top:0;left:0;right:0;height:2px;
+    background:linear-gradient(90deg,transparent,var(--sa-amber),var(--sa-purple),transparent);opacity:.5;animation:saDrift 8s ease-in-out infinite;
+  }
+  @keyframes saDrift{0%,100%{transform:translateX(-10%);opacity:.3}50%{transform:translateX(10%);opacity:.7}}
+  [data-component="card"]:hover::before{animation-duration:3s;opacity:.9}
+  .studio-pulse{width:10px;height:10px;border-radius:50%;position:relative;display:inline-block;box-shadow:0 0 8px currentColor}
+  .studio-pulse::before,.studio-pulse::after{content:"";position:absolute;inset:-2px;border-radius:50%;border:1px solid currentColor;opacity:.6}
+  .studio-pulse::before{animation:saPulse 2.5s ease-out infinite}
+  .studio-pulse::after{animation:saPulse 2.5s ease-out infinite .8s}
+  @keyframes saPulse{0%{transform:scale(1);opacity:.6}100%{transform:scale(2.5);opacity:0}}
+  .studio-pulse.recording{color:var(--sa-red)}.studio-pulse.recording::before,
+  .studio-pulse.recording::after{animation-duration:.8s}
+  .studio-pulse.mixing{color:var(--sa-amber)}.studio-pulse.mixing::before,
+  .studio-pulse.mixing::after{animation-duration:1.5s}
+  .studio-pulse.mastering{color:var(--sa-green)}.studio-pulse.mastering::before,
+  .studio-pulse.mastering::after{animation-duration:1s}
+  .vu-bar{height:4px;position:relative;overflow:hidden}
+  .vu-bar::after{content:"";position:absolute;top:0;right:0;width:var(--level,0%);height:100%;background:rgba(12,10,9,.85);transition:width .1s ease}
+  .freq-spectrum{display:flex;align-items:flex-end;gap:2px;height:32px;padding:4px}
+  .freq-bar{flex:1;border-radius:1px;opacity:.7;animation:freqDance 1.2s ease-in-out infinite alternate;background:linear-gradient(to top,var(--sa-amber),var(--sa-purple))}
+  @keyframes freqDance{0%{opacity:.4}100%{opacity:.9}}
+  .studio-cursor::after{content:"▮";color:var(--sa-amber);animation:cursorBlink 1s step-end infinite;margin-left:2px}
+  @keyframes cursorBlink{0%,100%{opacity:1}50%{opacity:.3}}
+  .transport-btn{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;border:1px solid rgba(251,191,36,.25);color:var(--sa-amber);transition:all .2s ease}
+  .transport-btn:hover{box-shadow:0 0 15px rgba(251,191,36,.15);transform:scale(1.05)}
+  .track-strip{display:flex;align-items:center;gap:12px;padding:8px 16px;border-left:3px solid var(--sa-amber);border-radius:0 4px 4px 0;transition:all .2s ease}
+  .track-strip:hover{border-left-width:5px}
+  [data-theme="studio"]::-webkit-scrollbar{width:6px;height:6px}
+  [data-theme="studio"]::-webkit-scrollbar-track{background:rgba(12,10,9,.6);border-radius:3px}
+  [data-theme="studio"]::-webkit-scrollbar-thumb{background:linear-gradient(180deg,rgba(251,191,36,.3),rgba(167,139,250,.3));border-radius:3px}
+  [data-theme="studio"]::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,rgba(251,191,36,.5),rgba(167,139,250,.5))}
+  [data-theme="studio"]::selection{background:rgba(251,191,36,.2);color:#fff}
+  .studio-status-bar{display:flex;align-items:center;gap:20px;padding:8px 20px;background:linear-gradient(90deg,rgba(251,191,36,.04),transparent);border-left:2px solid var(--sa-amber);font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.06em;color:rgba(245,245,244,.7)}
+  .studio-status-bar .metric{display:flex;align-items:center;gap:6px}
+  .studio-status-bar .metric-value{color:var(--sa-amber);font-weight:700}
+  @media (max-width:768px){.freq-spectrum{height:24px}.studio-status-bar{flex-wrap:wrap;gap:10px;font-size:10px}.transport-btn{width:36px;height:36px}}
+  /* ─── Chat Modal ─── */
+  #chatModal{position:fixed;inset:0;z-index:2000;display:none;align-items:flex-end;background:rgba(0,0,0,.6);backdrop-filter:blur(4px)}
+  #chatModal.open{display:flex}
+  #chatDock{position:fixed;bottom:0;left:0;right:0;background:linear-gradient(180deg,var(--sa-panel),var(--sa-bg));
+    border-top:2px solid var(--sa-amber);border-radius:10px 10px 0 0;box-shadow:0 -4px 24px rgba(0,0,0,.5);
+    display:flex;flex-direction:column;width:100%;max-width:480px;margin:auto;}
+  #chatHeader{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;
+    background:rgba(251,191,36,.08);border-bottom:1px solid rgba(251,191,36,.2);cursor:grab}
+  #chatHeader .title{color:var(--sa-amber);font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:700;letter-spacing:.06em}
+  #chatHeader .drag{cursor:grab;opacity:.5}
+  #chatBody{flex:1;overflow-y:auto;font-family:"Inter",sans-serif;font-size:13px;color:var(--sa-fg);padding:14px;display:flex;flex-direction:column;gap:10px}
+  .chat-msg{padding:8px 12px;border-radius:8px;max-width:80%;line-height:1.5}
+  .chat-msg.user{background:rgba(251,191,36,.12);border:1px solid rgba(251,191,36,.3);margin-left:auto;border-radius:12px 4px 12px 12px}
+  .chat-msg.jar{background:rgba(15,23,42,.5);border:1px solid rgba(56,189,248,.3);margin-right:auto;border-radius:4px 12px 12px 12px}
+  .chat-msg .time{font-size:10px;opacity:.4;margin-top:4px}
+  #chatForm{display:flex;padding:10px;background:rgba(12,10,9,.8);border-top:1px solid rgba(251,191,36,.15)}
+  #chatForm input{flex:1;background:var(--sa-panel);border:1px solid rgba(251,191,36,.25);color:var(--sa-fg);
+    font-family:"JetBrains Mono",monospace;font-size:13px;padding:10px;border-radius:4px;margin-right:8px;outline:none}
+  #chatForm input:focus{border-color:var(--sa-amber);box-shadow:0 0 0 2px rgba(251,191,36,.1)}
+  #chatForm button{background:var(--sa-amber);color:var(--sa-bg);border:none;padding:10px 18px;border-radius:4px;
+    font-family:"JetBrains Mono",monospace;font-weight:700;cursor:pointer;font-size:11px;letter-spacing:.06em}
+  #chatForm button:hover{box-shadow:0 0 12px rgba(251,191,36,.3)}
+</style>
+
+<canvas id="stars"></canvas>
+<div id="core"><div class="ring"></div><div class="ring r2"></div><div class="eye"></div></div>
+<div id="jarvisSays"></div>
+<div class="wrap">
+  <header>
+    <div class="logo">JARVIS<b> //</b></div>
+    <div class="tag">Command Core · <span id="clock"></span></div>
+    <button class="hbtn" id="scanBtn">⟳ SCAN</button>
+    <button class="hbtn" id="themeToggle" style="background:linear-gradient(180deg,var(--neon3),#1a8a0a);padding:7px 14px;font-size:.8rem;">🌀 SOUL</button>
+    <button class="hbtn" id="themeStudio" style="background:linear-gradient(180deg,var(--neon2),#7a1070);padding:7px 14px;font-size:.8rem;">🎚 STUDIO</button>
+    <button class="hbtn" id="chatOpen" style="background:linear-gradient(180deg,#38bdf8,#007a8a);padding:7px 14px;font-size:.8rem;">💬 CHAT</button>
+  </header>
+  <div class="presence"><span class="blip"></span> JARVIS JE PRISUTAN — zamišljaj ga kao saigrača. Gledaj core u dnu desno: kad pulsira zeleno, on "sluša"; kad magenta, "razmišlja".</div>
+
+  <div class="kpis" id="kpis">
+    <div class="kpi"><div class="lbl">Disk C:</div><div class="val" id="kC">—</div><div class="bar"><span id="kCb" style="width:0%"></span></div></div>
+    <div class="kpi"><div class="lbl">Drive G:</div><div class="val" id="kG">—</div><div class="bar"><span id="kGb" style="width:0%"></span></div></div>
+    <div class="kpi"><div class="lbl">Drive H:</div><div class="val" id="kH">—</div><div class="bar"><span id="kHb" style="width:0%"></span></div></div>
+    <div class="kpi"><div class="lbl">Aktivni projekti</div><div class="val" id="kP">—</div><div class="sub" id="kPs">—</div></div>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h2><span class="dot on" id="hDot"></span> Zdravlje servisa</h2>
+      <div id="health" class="note">Provjera…</div>
+      <div class="note">Server: <a class="link" id="srvurl" href="#">http://127.0.0.1:8765</a></div>
+    </div>
+
+    <div class="card">
+      <h2>🌐 Cloud / Agenti</h2>
+      <ul class="clean" id="apps"></ul>
+    </div>
+
+    <div class="card" style="grid-column:1/-1;">
+      <h2>📁 Aktivni projekti (klik → otvori folder)</h2>
+      <ul class="clean" id="projects"></ul>
+    </div>
+
+    <div class="card" style="grid-column:1/-1;">
+      <h2>💾 Inventar 900GB (izmjereno, read-only)</h2>
+      <div id="inv" class="note">—</div>
+    </div>
+
+    <!-- PROJECT OS: We Do Care Music -->
+    <div class="pos-card">
+      <div class="pos-head">
+        <h2>🎵 PROJECT OS — <span id="posName">We Do Care Music</span></h2>
+        <div class="pos-goal" id="posGoal"></div>
+      </div>
+      <div class="pos-kpis" id="posKpis"></div>
+      <div class="pos-actions">
+        <button class="pos-btn" id="posOptimize">⚡ OPTIMIZIRAJ DANAS</button>
+        <button class="pos-btn exec" id="posExecSuggest">▶ IZVRŠI PRIJEDLOG</button>
+        <button class="pos-btn money" id="posMoney">💰 NOVAC / LEDGER</button>
+      </div>
+      <div class="pos-suggest" id="posSuggest">Klikni "Optimiziraj danas" da NIM predloži korak za fokus-projekt.</div>
+      <div style="color:var(--muted);font-size:.78rem;margin-bottom:8px;">TOOLOVI (klik → JARVIS izvršava):</div>
+      <div class="pos-tools" id="posTools"></div>
+      <div class="pos-log" id="posLog"></div>
+    </div>
+
+    <!-- JARVIS VOICE: NVIDIA NeMo (ASR + TTS) -->
+    <div class="voice-card">
+      <div class="voice-head">
+        <span class="voice-orb" id="voiceOrb"></span>
+        <h2>🎙 JARVIS GLAS — NVIDIA NeMo</h2>
+        <div class="voice-status" id="voiceStatus">—</div>
+      </div>
+      <div class="voice-actions">
+        <button class="voice-btn" id="voiceStart">▶ POKRENI GLAS</button>
+        <button class="voice-btn ghost" id="voiceStop">■ ZAUSTAVI</button>
+        <button class="voice-btn ghost" id="voiceSay">🔊 TEST GLAS</button>
+      </div>
+      <div class="voice-box" id="voiceBox">Glas nije aktivan. Klikni "Pokreni glas" pa reci <b>Hej Džarvis</b> pa komandu (npr. "Hej Džarvis, status").</div>
+      <div class="voice-hint">Napomena: NeMo ASR nema bosanski model — wake-word i komande rade NAJBOLJE na engleskom. Izlazni glas (bosanski) ide preko edge-tts. CPU box → obrada 3–30s.</div>
+    </div>
+  </div>
+
+  <footer>JARVIS // Command Core · neon build · 6 u timu (ti + ja + 3 agenta + Kimi/Claude/Codex)</footer>
+</div>
+<div id="toast"></div>
+
+<!-- Chat modal: talk to JARVIS core -->
+<div id="chatModal">
+  <div id="chatDock">
+    <div id="chatHeader"><span class="title">💬 JARVIS CHAT</span><span class="drag">⋮</span></div>
+    <div id="chatBody"></div>
+    <div id="chatForm">
+      <input type="text" id="chatInput" placeholder="Piši poruku… (Enter za šapat)" autocomplete="off">
+      <button id="chatSend">Šapni</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+function fmt(n){if(n==null)return '—';return (n/1e9).toFixed(1)+' GB';}
+function pct(x){return Math.min(100,Math.max(0,x));}
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),2200);}
+function jarvisSay(m){const j=$('jarvisSays');j.textContent='JARVIS: '+m;j.classList.add('show');
+  $('core').querySelector('.eye').style.background='radial-gradient(circle,var(--neon2),#3a0030)';
+  clearTimeout(j._t);j._t=setTimeout(()=>{j.classList.remove('show');
+    $('core').querySelector('.eye').style.background='radial-gradient(circle,var(--neon),#00323a)';},4200);}
+
+async function api(path,method,body){try{const opts=method?{method:method,headers:{'Content-Type':'application/json'},body:JSON.stringify(body?body:{})}:{};const r=await fetch(path,opts);return await r.json();}catch(e){return {error:String(e)};}}
+
+async function openTarget(target,label){jarvisSay('Otvaram za tebe: '+label);toast('Otvaram: '+label);
+  await api('/api/open','POST',{target});}
+
+function renderApps(list){const el=$('apps');el.innerHTML='';(list||[]).forEach(a=>{
+  const li=document.createElement('li');li.innerHTML=`<span class="ic">🔗</span><span class="nm">${a.name}</span><span class="ca">${a.cat||''}</span>`;
+  li.onclick=()=>openTarget(a.url,a.name);el.appendChild(li);});}
+
+function renderProjects(list){const el=$('projects');el.innerHTML='';(list||[]).forEach(p=>{
+  const li=document.createElement('li');li.innerHTML=`<span class="ic">📂</span><span class="nm">${p.name}</span><span class="ca">otvori u Explorer</span>`;
+  li.onclick=()=>openTarget(p.path,p.name);el.appendChild(li);});
+  if(!list||!list.length)el.innerHTML='<div class="note">Nema aktivnih projekata.</div>';
+  $('kP').textContent=(list||[]).length;$('kPs').textContent=(list||[]).slice(0,3).map(p=>p.name).join(', ')||'—';}
+
+function renderScan(d){const du=(d&&d.disk)||{};const set=(v,b,id,idb)=>{$(id).textContent=fmt(v&&v.used)+' / '+fmt(v&&v.total);$(idb).style.width=pct((v&&v.pct)||0)+'%';};
+  set(du['C'],0,'kC','kCb');set(du['G (Drive1)'],0,'kG','kGb');set(du['H (Drive2)'],0,'kH','kHb');
+  const c=(d&&d.counts)||{};$('inv').innerHTML=Object.entries(c).map(([k,v])=>
+    `<span class="chip">${k}: ${v.files?.toLocaleString()||0} fajlova · ${v.folders?.toLocaleString()||0} foldera</span>`).join('')||'—';}
+
+// Inventar izmjeren ranije (read-only scan) — vidljiv odmah, bez čekanja
+const INVENTORY=[
+  {n:'Desktop',g:75.5},{n:'AppData',g:48.4},{n:'projects (active)',g:5.2},
+  {n:'projects (archived)',g:38.4},{n:'OneDrive',g:5.1},{n:'CrossDevice (phone)',g:0.4},
+  {n:'Drive H: (ALL)',g:12.2},{n:'Drive H: (Muzika)',g:9.7},{n:'Drive G: (BACKUP)',g:5.5},
+  {n:'Qwen model folder',g:17.0},{n:'.vscode',g:1.9},{n:'oneball',g:1.9},
+];
+function renderInventory(){$('inv').innerHTML='<div class="note" style="margin-bottom:8px">Najveći bucketi (GB) — report-only, ništa nije dirano:</div>'+
+  INVENTORY.sort((a,b)=>b.g-a.g).map(x=>`<span class="chip">${x.n}: <b style="color:var(--neon)">${x.g} GB</b></span>`).join('')+
+  '<div class="note" style="margin-top:8px">Ukupno C:+G:+H: ≈ 166+8+22 = ~196 GB indeksirano (od 900GB totala; ostatak su Drive stream + node_modules cache). Dedupe u toku (pozadina).</div>';}
+
+async function refreshAll(){const h=await api('/api/health');
+  if(h.error){$('hDot').className='dot';$('health').textContent='Server nije dostupan: '+h.error;}
+  else{$('hDot').className='dot on';$('health').textContent='OK · '+h.service+' · '+new Date(h.time).toLocaleTimeString();$('srvurl').href='http://127.0.0.1:8765';}
+  const a=await api('/api/apps');renderApps(a.cloud);renderProjects(a.projects);
+  renderInventory();const s=await api('/api/scan');renderScan(s);}
+
+$('scanBtn').onclick=async()=>{jarvisSay('Skeniram sistem...');const s=await api('/api/scan');renderScan(s);renderInventory();
+  const h=await api('/api/health');if(!h.error)$('health').textContent='OK · skenirano '+new Date(s.time).toLocaleTimeString();};
+
+function clock(){$('clock').textContent=new Date().toLocaleTimeString();}
+setInterval(clock,1000);clock();
+
+const cv=$('stars'),cx=cv.getContext('2d');function size(){cv.width=innerWidth;cv.height=innerHeight;}size();addEventListener('resize',size);
+let stars=Array.from({length:140},()=>({x:Math.random()*cv.width,y:Math.random()*cv.height,r:Math.random()*1.4+0.2,a:Math.random(),s:Math.random()*0.02+0.004,c:Math.random()<.5?'0,240,255':'255,43,214'}));
+function draw(){cx.clearRect(0,0,cv.width,cv.height);for(const st of stars){st.a+=st.s;const al=0.25+0.75*Math.abs(Math.sin(st.a));cx.fillStyle=`rgba(${st.c},${al})`;cx.beginPath();cx.arc(st.x,st.y,st.r,0,7);cx.fill();st.y+=0.15;if(st.y>cv.height){st.y=0;st.x=Math.random()*cv.width;}}requestAnimationFrame(draw);}
+draw();
+
+jarvisSay('Command Core spreman. Sutra biranmo šta gradimo i kako to prodajemo.');
+refreshAll();
+setInterval(refreshAll,15000);
+
+// ============ PROJECT OS ============
+let POS = {suggest:null, tools:[]};
+function posLog(msg){const l=$('posLog');const d=document.createElement('div');d.textContent='• '+msg;l.prepend(d);}
+async function loadProject(){
+  const s=await api('/api/project/state');
+  if(s.error||!s.ok){posLog('Project OS greška: '+(s.err||s.error));return;}
+  POS.tools=s.tools||[];
+  $('posName').textContent=s.project.name;
+  $('posGoal').textContent='🎯 '+s.project.cilj;
+  // KPI
+  const k=s.project.kpi||{};
+  $('posKpis').innerHTML=Object.entries(k).map(([kk,vv])=>
+    `<div class="pos-kpi"><div class="l">${kk}</div><div class="v">${vv}</div></div>`).join('');
+  // Tools
+  $('posTools').innerHTML=POS.tools.map(t=>`<button class="tool-btn" data-t="${t}">${t}</button>`).join('');
+  document.querySelectorAll('#posTools .tool-btn').forEach(b=>{
+    b.onclick=(ev)=>{ev.stopPropagation();ev.preventDefault();const t=b.dataset.t;jarvisSay('Izvršavam: '+t);posLog('Pokrećem tool: '+t);
+      api('/api/project/execute','POST',{tool:t,kwargs:{}}).then(r=>{
+      const res=(r.result&&r.result.result&&r.result.result)||r;
+      posLog('✓ '+t+': '+(res.msg||res.err||JSON.stringify(res).slice(0,80)));
+      if(r.money_note)toast(r.money_note);
+      loadProject();});};
+  });
+}
+$('posOptimize').onclick=async()=>{
+  jarvisSay('Razmišljam o koraku za danas…');$('posSuggest').innerHTML='<b>⏳ NIM razmišlja…</b>';
+  const s=await api('/api/project/optimize','POST',{});
+  if(s.ok&&s.suggestion){POS.suggest=s.suggestion;const sug=s.suggestion.replace('AKCIJA:','<br><b>AKCIJA:</b>').replace('ZASTO:','<br><b>ZASTO:</b>');$('posSuggest').innerHTML='<b>NIM predlaže:</b> '+sug;}
+  else{$('posSuggest').textContent='Greška optimize: '+(s.err||'nepoznato');}
+};
+$('posExecSuggest').onclick=async()=>{
+  if(!POS.suggest){toast('Prvo klikni OPTIMIZIRAJ DANAS');return;}
+  const m=POS.suggest.match(/AKCIJA:\s*([a-z_]+)/i);const tool=m?m[1]:'';
+  if(!tool||!POS.tools.includes(tool)){toast('Prijedlog nema jasan tool: '+(tool||'null'));return;}
+  jarvisSay('Izvršavam prijedlog: '+tool);posLog('EXEC: '+tool);
+  const r=await api('/api/project/execute','POST',{tool,kwargs:{}});
+  const res=(r.result&&r.result.result)||r;
+  posLog('✓ '+tool+': '+(res.msg||res.err||JSON.stringify(res).slice(0,100)));
+  if(r.money_note)toast(r.money_note);
+  loadProject();
+};
+$('posMoney').onclick=async()=>{
+  const m=await api('/api/money');
+  if(m.ok){const L=m.ledger;$('posSuggest').innerHTML=
+    `<b>💰 LEDGER</b><br>Prihod: ${L.ukupno_prihod} ${L.valuta}<br>Fondacija (10%): ${L.ukupno_fondacija}<br>Reinvesticija: ${L.ukupno_reinvesticija}<br><span style="color:var(--muted)">${L.princip}</span>`;}
+  else{$('posSuggest').textContent='Greška ledger: '+(m.err||'');}
+};
+loadProject();
+
+// ============ JARVIS VOICE (NVIDIA NeMo) ============
+function voiceOrb(on){$('voiceOrb').classList.toggle('on',!!on);}
+function voiceLog(who,msg){const b=$('voiceBox');const cls=who==='TI'?'you':'jar';
+  const line=document.createElement('div');line.innerHTML=`<span class="${cls}">${who}:</span> ${msg}`;
+  b.appendChild(line);b.scrollTop=b.scrollHeight;}
+async function voiceRefresh(){const s=await api('/api/voice');
+  if(s.error){$('voiceStatus').textContent='greška: '+s.error;return;}
+  const running=s.running;$('voiceStatus').textContent=running?'AKTIVAN — slušam':'ugasio';voiceOrb(running);}
+$('voiceStart').onclick=async()=>{jarvisSay('Palim glas…');$('voiceStatus').textContent='palim…';
+  const r=await api('/api/voice','POST',{action:'start'});
+  if(r.ok){$('voiceStatus').textContent='AKTIVAN — slušam';voiceOrb(true);
+    voiceLog('JARVIS','Glas aktivan. Recite Hej Džarvis pa komandu.');}
+  else{$('voiceStatus').textContent='greška: '+(r.err||'nepoznato');toast('NeMo nije spreman: '+(r.err||''));}};
+$('voiceStop').onclick=async()=>{await api('/api/voice','POST',{action:'stop'});
+  $('voiceStatus').textContent='ugasio';voiceOrb(false);voiceLog('JARVIS','Glas ugašen.');};
+$('voiceSay').onclick=async()=>{jarvisSay('Testiram glas.');
+  const r=await api('/api/voice','POST',{action:'say',text:'Zdravo, ja sam JARVIS. Glas je aktivan.',lang:'bs'});
+  if(!r.ok)toast('TTS greška: '+(r.err||''));};
+voiceRefresh();setInterval(voiceRefresh,5000);
+
+// ============ THEME TOGGLE (Soul + Studio) ===========
+// atlantida-premium-soul.yaml + sonic-architect.yaml
+const THEME_KEY='theme';
+function applyTheme(name){
+  const html=document.documentElement;
+  const ss=document.getElementById('soul-theme');
+  const st=document.getElementById('studio-theme');
+  html.removeAttribute('data-theme');html.removeAttribute('data-layout-variant');
+  if(ss)ss.setAttribute('hidden','');if(st)st.setAttribute('hidden','');
+  document.querySelectorAll('.soul-pulse,.studio-pulse').forEach(p=>p.remove());
+  document.querySelectorAll('.data-line').forEach(d=>d.remove());
+  const ps=document.querySelector('#soulStatus');if(ps)ps.remove();
+  if(name==='soul'){
+    html.setAttribute('data-theme','soul');html.setAttribute('data-layout-variant','cockpit');
+    ss.removeAttribute('hidden');
+    const vo=document.querySelector('#voiceOrb');if(vo)vo.classList.add('soul-pulse','speaking');
+    const bl=document.querySelector('.presence .blip');if(bl)bl.className='blip soul-pulse executing';
+    document.querySelectorAll('[data-component="card"] h2').forEach(function(h2){
+      if(h2.querySelector('.data-line'))return;
+      const dl=document.createElement('span');dl.className='data-line';
+      dl.style.cssText='display:block;height:2px;margin:8px 0 0;';h2.parentNode.insertBefore(dl,h2.nextSibling);
+    });
+    if(!document.querySelector('#soulStatus'))document.querySelector('header').insertAdjacentHTML('beforeend',
+      '<div class="soul-status-bar" id="soulStatus">'+
+      '<span class="metric"><span class="soul-pulse thinking"></span><span class="agent-tag">CORE</span><span class="action-tag">online</span></span>'+
+      '<span class="metric"><span class="soul-pulse executing"></span><span class="agent-tag">Odysseus</span><span class="value-tag">:7000</span></span>'+
+      '<span class="metric"><span class="soul-pulse executing"></span><span class="agent-tag">Kimi WB</span><span class="value-tag">:10086</span></span>'+
+      '</div>');
+  }else if(name==='studio'){
+    html.setAttribute('data-theme','studio');html.setAttribute('data-layout-variant','studio');
+    st.removeAttribute('hidden');
+    const vo=document.querySelector('#voiceOrb');if(vo)vo.classList.add('studio-pulse','mixing');
+    const bl=document.querySelector('.presence .blip');if(bl)bl.className='blip studio-pulse recording';
+    if(!document.querySelector('#studioStatus'))document.querySelector('header').insertAdjacentHTML('beforeend',
+      '<div class="studio-status-bar" id="studioStatus">'+
+      '<span class="metric"><span class="studio-pulse mastering"></span><span class="metric-value">MASTER</span></span>'+
+      '<span class="metric"><span class="studio-pulse mixing"></span>Odysseus <span class="metric-value">:7000</span></span>'+
+      '<span class="metric"><span class="studio-pulse mixing"></span>Kimi WB <span class="metric-value">:10086</span></span>'+
+      '</div>');
+  }
+  localStorage.setItem(THEME_KEY,name||'');
+}
+function initThemes(){
+  let t=localStorage.getItem(THEME_KEY)||'';
+  if(t!=='soul'&&t!=='studio')t='';
+  applyTheme(t);
+  const ts=document.querySelector('#themeToggle');const s=document.querySelector('#themeStudio');
+  if(ts)ts.onclick=function(){applyTheme(document.documentElement.getAttribute('data-theme')==='soul'?'':'soul');};
+  if(s)s.onclick=function(){applyTheme(document.documentElement.getAttribute('data-theme')==='studio'?'':'studio');};
+  setInterval(function(){
+    const nm=document.documentElement.getAttribute('data-theme');
+    if(!nm)return;
+    const cl=nm==='studio'?'studio-pulse':'soul-pulse';
+    document.querySelectorAll('.'+cl).forEach(function(p){
+      const arr=nm==='studio'?['recording','mixing','mastering']:['executing','thinking','speaking'];
+      p.className=cl+' '+arr[Math.floor(Math.random()*arr.length)];
+    });
+  },1500);
+}
+initThemes();
+
+// ============ CHAT (talk to JARVIS) ===========
+let chatOpen=false;
+function addChatMsg(who,msg){
+  const b=document.getElementById('chatBody');if(!b)return;
+  const d=document.createElement('div');d.className='chat-msg '+who;
+  const now=new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
+  d.innerHTML='<span class="who">'+(who==='user'?'TI':'JARVIS')+':</span> '+msg+'<div style="font-size:10px;opacity:.4;margin-top:4px">'+now+'</div>';
+  b.appendChild(d);b.scrollTop=b.scrollHeight;
+}
+function toggleChat(){const m=document.getElementById('chatModal');if(m){chatOpen=m.classList.contains('open');
+  if(chatOpen){m.classList.remove('open');}else{m.classList.add('open');}}}
+function sendChat(){
+  const i=document.getElementById('chatInput');const msg=i.value.trim();if(!msg)return;
+  addChatMsg('user',msg);i.value='';
+  jarvisSay(msg);
+  setTimeout(function(){addChatMsg('jar','Razmišljam o: "'+msg+'"… [čask na Odysseus/Kimi kad bude povezan]');},400);
+}
+document.getElementById('chatOpen').onclick=toggleChat;
+document.getElementById('chatModal').onclick=function(e){if(e.target===this)toggleChat();};
+document.getElementById('chatDock').addEventListener('click',function(e){e.stopPropagation();});
+document.getElementById('chatSend').onclick=sendChat;
+document.getElementById('chatInput').addEventListener('keypress',function(e){if(e.key==='Enter')sendChat();});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&chatOpen)toggleChat();});
+</script>
+</body>
+</html>

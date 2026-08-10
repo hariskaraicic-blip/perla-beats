@@ -1,0 +1,20 @@
+{
+  "source": "manual",
+  "recipe": {
+    "name": "Command Center Python stdlib",
+    "kind": "python-stdlib",
+    "bootstrap": [],
+    "build": [
+      "python -c \"import ast,glob; [ast.parse(open(f).read()) for f in glob.glob(chr(42)+chr(46)+chr(112)+chr(121)) if chr(95) not in f]\""
+    ],
+    "test": [
+      "python test_db.py && python test_phase1.py && python test_phase2.py && python test_phase3.py && python test_phase4.py && python test_phase6.py"
+    ],
+    "start": "cmd /c \"C:\\Users\\DT User\\HERMES\\jarvis\\start_cc.bat\"",
+    "teardown": [
+      "taskkill /F /IM python.exe /T"
+    ],
+    "port": 8765,
+    "readinessPath": "/api/cc/health"
+  }
+}

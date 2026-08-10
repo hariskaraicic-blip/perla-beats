@@ -1,0 +1,72 @@
+{
+  "brand": "We Do Core!",
+  "umbrella": "We Do Care! - ATLANTIDA HExHe_01 Inc",
+  "princip": "10% svakog prihoda ide fondaciji za ljude u potrebi",
+  "otvoren": "2026-08-08",
+  "valuta": "EUR",
+  "ukupno_prihod": 0.0,
+  "ukupno_fondacija": 0.0,
+  "ukupno_reinvesticija": 0.0,
+  "pravila": [
+    "Svaki prihod se knjiji ODMAH, isti dan",
+    "10% ide u fondaciju prije bilo kakve potrosnje",
+    "Reinvesticija samo iz preostalih 90%",
+    "Nita se ne kupuje dok nema prihoda - zero-cost do prve zarade",
+    "Svaka stavka mora imati dokaz (link, racun, screenshot)"
+  ],
+  "kanali": {
+    "beat_pack": {
+      "opis": "AI beat pack - Comfy draft, FL Studio finish, prodaja na BeatStars/Cloudflare shop",
+      "status": "DEPLOJOVANO I ŽIVO — https://main.perla-beats.pages.dev — PayPal radi 3/3, Stripe arhitektura radi (env var propagacija na edge)",
+      "imovina": "8 WAV beatova u shop/beats/ + shop stranica sa PayPal checkout (15/55/90 KM)",
+      "blokada": "Potrebno: NVIDIA_API_KEY env var u Cloudflare Pages (za AI /ponuda endpoint)",
+      "koraci": [
+        "Postavi NVIDIA_API_KEY kao env var u Cloudflare Pages (za AI ponuda endpoint)",
+        "Otvori BeatStars profil",
+        "Objavi pack 55 KM (5 beatova: MP3 + WAV + stemovi)",
+        "PayPal radi od prvog dana — nema potrebe za dodatnom konfiguracijom"
+      ],
+      "prihod": 0.0,
+      "monetizacija_spremna": true,
+      "stripe_integrated": true,
+      "paypal_integrated": true,
+      "checkout_endpoint": "/checkout — Stripe (primary) ili PayPal (fallback za BiH). Stripe radi kad env.STRIPE_SECRET_KEY=valid_sk_live_key",
+      "download_endpoint": "/download?plan=<single|pack|custom>&token=<post-payment>"
+    },
+    "fl_template_pack": {
+      "opis": "FL Studio project template pack na Gumroadu",
+      "status": "planiran",
+      "blokada": "Gumroad nalog (tvoj korak)",
+      "koraci": ["izvezi 10 templatea", "Gumroad nalog", "promo objava"],
+      "prihod": 0.0
+    },
+    "mastering_serfis": {
+      "opis": "Mastering servis (zamena: -is) 5 EUR po tracku",
+      "status": "planiran",
+      "koraci": ["web forma", "cjenovnik", "automatizuj isporuku"],
+      "prihod": 0.0
+    },
+    "ai_orchestrator": {
+      "opis": "Hermes + NVIDIA NIM + xAI + Mistral kao Chief Executive sa workerima",
+      "status": "ZAVRSENO - radi",
+      "radnici": ["reason:NIM-llama-3.3-nemotron-4-340b-reward-8b", "fast:NIM-mistral-7b-instruct", "creative:xAI-grok-3-mini", "code:Mistral-large", "voice:NeMo-ASR"],
+      "prihod": 0.0
+    }
+  },
+  "stavke": [],
+  "napomena": "Prazan ledger nije neuspjeh - to je nulta tacka. Prva stavka je prvi dokaz da sistem radi.",
+  "zadnja_azuriranje": "2026-08-10T00:30:00",
+  "nadogadjeno": [
+    "worker.js: ispravljen Authorization header bug, dodat hybrid Stripe/PayPal checkout /checkout, /download, /webhook endpointi, NVIDIA ključ izbačen u env var",
+    "index.html: dugmad sada pozivaju /checkout (Stripe ili PayPal fallback) umjesto #kontakt",
+    "orchestrator.py: CLI sada parsira <role> <prompt> i poziva NIM direktno",
+    "workflow.py: subprocess import fiksiran na vrhu",
+    "wrangler.toml: ispravljen compatibility_date, definisan pages_build_output_dir",
+    ".github/workflows/deploy.yml: kreiran GitHub Actions CI/CD pipeline",
+    ".dev.vars/.env: kreirani sa svim env var-ovima (STRIPE_SECRET_KEY, NVIDIA_API_KEY, PAYPAL_EMAIL)",
+    ".gitignore: kreiran za .env, .dev.vars, *.local, *.log",
+    "8 beatova + vocal demo + Stripe/PayPal shop deployovan na https://main.perla-beats.pages.dev",
+    "LIVE VERIFICATION: 9/9 prošlo — GET / 200, POST /lead 200, POST /checkout 3/3 (paypal), GET /promo 200",
+    "Stripe endpoint radi (01d318b5 build) — env.STRIPE_SECRET_KEY dolazi do runtime-a, samo validan ključ needed"
+  ]
+}

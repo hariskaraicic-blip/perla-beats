@@ -1,0 +1,86 @@
+{
+  "timestamp": "2026-08-10T02:00:10.188999",
+  "base_url": "https://main.perla-beats.pages.dev",
+  "checks": [
+    {
+      "name": "Website live",
+      "passed": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "name": "NIM models endpoint",
+      "passed": true,
+      "detail": "HTTP 200, status=active and deployed"
+    },
+    {
+      "name": "Account verified",
+      "passed": true,
+      "detail": "JARVIS LOCAL"
+    },
+    {
+      "name": "DeepSeek status tracked",
+      "passed": false,
+      "detail": "Authenticated (402 → falls back to NIM)"
+    },
+    {
+      "name": "Endpoints available",
+      "passed": false,
+      "detail": "3 endpoints"
+    },
+    {
+      "name": "No hardcoded NVIDIA keys",
+      "passed": true,
+      "detail": "Found 0 hardcoded keys"
+    },
+    {
+      "name": "Uses env.NVIDIA_API_KEY",
+      "passed": true,
+      "detail": "Environment variable referenced"
+    },
+    {
+      "name": "Uses env.DEEPSEEK_API_KEY",
+      "passed": true,
+      "detail": "DeepSeek env var referenced"
+    },
+    {
+      "name": "Uses env.DEEPSEEK_API_KEY_ALT",
+      "passed": true,
+      "detail": "DeepSeek alt key referenced"
+    },
+    {
+      "name": "Has fallback logic",
+      "passed": true,
+      "detail": "402 fallback to NIM present"
+    },
+    {
+      "name": "Cloudflare secrets",
+      "passed": false,
+      "detail": "[WinError 2] The system cannot find the file specified"
+    },
+    {
+      "name": "NIM config in registry",
+      "passed": true,
+      "detail": "NIM section present"
+    },
+    {
+      "name": "NIM routing configured",
+      "passed": true,
+      "detail": "Routing table present"
+    },
+    {
+      "name": "DeepSeek config in registry",
+      "passed": true,
+      "detail": "DeepSeek provider configured"
+    },
+    {
+      "name": "Swarm delegation",
+      "passed": true,
+      "detail": "Model: nvidia/nemotron-3-nano-30b-a3b, Response: **Kratko o NVIDIA NIM i DeepSeek integraciji**\n\n- **Šta je N..."
+    },
+    {
+      "name": "DeepSeek fallback",
+      "passed": true,
+      "detail": "Status: fallback, Reason: DeepSeek key not configured, Fallback: nvidia_nim"
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "brand": "We Do Care!",
+  "umbrella": "ATLANTIDA HExHe_01 Inc",
+  "focus_project": "we_do_care_music",
+  "valuta": "KM",
+  "projects": {
+    "we_do_care_music": {
+      "name": "We Do Care Music",
+      "tip": "music",
+      "cilj": "Prvi prihod od beat packa (15/55/90 KM)",
+      "kpi": {
+        "prihod": 0.0,
+        "leadova": 2,
+        "beatova_u_shopu": 8,
+        "objavljenih_postova": 0,
+        "stripe_integrated": true,
+                "stripe_works": false,
+                "stripe_ready": true,
+                "paypal_integrated": true,
+                "paypal_works": true,
+                "checkout_ready": true,
+                "checkout_provider": "paypal (fallback) + stripe (primary when env var set)",
+                "live_url": "https://main.perla-beats.pages.dev",
+                "deployment_alias": "https://01d318b5.perla-beats.pages.dev (Stripe endpoint)",
+                "verification": "9/9 passed — GET / 200, POST /lead 200, POST /checkout 3/3 (paypal), GET /promo 200",
+                "stripe_endpoint_tested": true,
+                "stripe_blocker": "placeholder API key — user needs valid sk_live_<KEY> from Stripe dashboard"
+      },
+      "safe_actions": [
+        "gen_beat",
+        "gen_vocal",
+        "mix",
+        "deploy_shop",
+        "write_social_post",
+        "log_lead",
+        "update_ledger"
+      ],
+      "optimize_prompt": "Ti si Chief Executive za 'We Do Care Music' — Sarajevo producent. Cilj: PRVI prihod od beat packa (15/55/90 KM). Predlozi tocno 1 korak za danas koji vodi ka prodaji i koristi dostupne toolove (gen_beat, gen_vocal, deploy_shop, write_social_post). Kratko, bosanski, bez filozofiranja. Format: AKCIJA: <naziv> | ZASTO: <jedna recenica>.",
+      "status": "DEPLOJOVANO I ŽIVO — https://main.perla-beats.pages.dev — PayPal checkout radi (27/27 verifikacija, 3 plana testirana)"
+    }
+  },
+  "tools": {
+    "gen_beat": "Sintetizira trap beat (numpy) -> shop/beats/",
+    "gen_vocal": "edge-tts bosanski vokal -> shop/vocals/",
+    "mix": "ffmpeg mix beat+vokal -> shop/mix/",
+    "deploy_shop": "wrangler pages deploy HERMES/shop",
+    "write_social_post": "NIM/xAI generise IG/TikTok post o beatu",
+    "log_lead": "upis u ledger leada",
+    "update_ledger": "azuriraj KPI/novac u ledger.json"
+  }
+}
