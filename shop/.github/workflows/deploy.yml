@@ -1,0 +1,30 @@
+name: deploy-shop
+
+on:
+  push:
+    branches: [main, "feature/shop-checkout"]
+    paths:
+      - "shop/**"
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install wrangler
+        run: npm install -g wrangler
+
+      - name: Deploy to Cloudflare Pages
+        working-directory: shop
+        run: npx wrangler pages deploy . --project-name=perla-beats
+        env:
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          STRIPE_SECRET_KEY: ${{ secrets.STRIPE_SECRET_KEY }}
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+          PAYPAL_EMAIL: ${{ secrets.PAYPAL_EMAIL }}
