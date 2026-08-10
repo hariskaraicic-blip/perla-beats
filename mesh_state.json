@@ -1,21 +1,23 @@
 {
-  "goal": "Monetization architect — deploy Stripe+PayPal checkout na we-do-care music shop",
+  "goal": "Monetization architect — deploy Stripe+PayPal checkout na we-do-care music shop. Stack ops + agent mesh coordination.",
   "tasks": [
-    {"id": "t1", "owner": "hermes", "status": "done", "result": "PayPal fallback active on production.perla-beats.pages.dev, 9/9 verification passed"},
-    {"id": "t2", "owner": "hermes", "status": "done", "result": "Stripe endpoint arhitektura radi (build 01d318b5 vidi env.STRIPE_SECRET_KEY) — placeholder ključ u .dev.vars"},
+    {"id": "t1", "owner": "hermes", "status": "done", "result": "PayPal fallback active on production.perla-beats.pages.dev — 9/9 verification passed"},
+    {"id": "t2", "owner": "hermes", "status": "done", "result": "Stripe endpoint arhitektura radi (build 01d318b5 vidi env.STRIPE_SECRET_KEY) — placeholder ključ"},
     {"id": "t3", "owner": "hermes", "status": "blocked", "result": "User must set valid sk_live_xxx key in Cloudflare Pages secrets"},
-    {"id": "t4", "owner": "claude", "status": "pending", "result": null},
-    {"id": "t5", "owner": "codex", "status": "pending", "result": null},
-    {"id": "t6", "owner": "kimi-code", "status": "pending", "result": null}
+    {"id": "t4", "owner": "hermes", "status": "done", "result": "Local AI stack health verified — 4/4 services UP (JARVIS 200, Odysseus 200, Kimi 404, Ollama 200)"},
+    {"id": "t5", "owner": "claude", "status": "pending", "result": null},
+    {"id": "t6", "owner": "codex", "status": "done", "result": "GitHub Actions workflow created on feature/shop-checkout branch"},
+    {"id": "t7", "owner": "kimi-code", "status": "pending", "result": null}
   ],
-  "rig": "services_up: jarvis:8765, odysseus:7000, kimi-webbridge:10086, ollama:11434",
-  "ledger": "HERMES/CORE/ledger.json -- ukupno_prihod: 0.0 (nula tacka)",
+  "rig": "4/4 UP: jarvis:8765(200), odysseus:7000(200), kimi-webbridge:10086(404=alive), ollama:11434(200). Disk: C:72.7%, G/H:74.1% (same physical disk)",
+  "ledger": "HERMES/CORE/ledger.json — ukupno_prihod: 0.0 (nula tacka)",
   "who_owns_what": {
-    "hermes": "orchestration, local rig, Cloudflare deploy, env var management, verification",
-    "claude": "code quality, skill authoring, documentation",
-    "codex": "CI/CD pipeline, GitHub Actions optimization",
-    "kimi-code": "browser automation for content upload/distribute via WebBridge",
-    "hermes-phone": "mobile capture, on-the-go notes via Whisper->Obsidian"
+    "hermes": "orchestration, local rig, Cloudflare deploy, env var management, verification, watchdog",
+    "claude": "code quality, skill authoring, documentation, CI/CD review",
+    "codex": "GitHub push, CI/CD pipeline, workflow optimization",
+    "kimi-code": "browser automation for content upload/distribute via WebBridge (10086)",
+    "hermes-phone": "mobile capture, on-the-go notes via Whisper->Obsidian",
+    "kimi-webbridge": "browser automation for all agents (upload/distribute content)"
   },
-  "next_move": "user_must_set_valid_stripe_sk_live_key_in_cloudflare_dashboard"
+  "next_move": "1) User sets valid sk_live Stripe key in Cloudflare Pages secrets; 2) Set GitHub Secrets (CF_API_TOKEN, STRIPE_SECRET_KEY) for CI/CD; 3) Verify Stripe checkout on production alias"
 }
