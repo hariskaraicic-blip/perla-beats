@@ -56,6 +56,7 @@ try:
     from policy import PolicyEngine, get_permissions_for_role
     from observability import Observability
     from memory import MemoryEngine
+    from orchestrator import Orchestrator, create_orchestrator
 
     _CC_DB_PATH = os.path.join(HERE, "..", "CORE", "command_center", "hermes_cc.db")
     DB = HermesDB(os.path.abspath(_CC_DB_PATH))
@@ -75,6 +76,8 @@ try:
     for a in AGENT_REGISTRY.list_all():
         _agent_perms[a["agent_id"]] = get_permissions_for_role(a["role"])
     POLICY_ENGINE = PolicyEngine(DB, BUS, agent_permissions=_agent_perms)
+    OBSERVABILITY = Observability(DB, BUS)
+    ORCHESTRATOR = Orchestrator(DB, BUS)
 
     CC_OK = True
 except Exception as _e:
@@ -411,6 +414,86 @@ class Handler(BaseHTTPRequestHandler):
                 ok = APPROVAL_ENGINE.approve(
                     payload.get("approval_id", ""),
                     approver=payload.get("approver", "user"),
+                )
+                return self._send(200, {"ok": ok})
+            except Exception as e:
+                return self._send(200, {"ok": False, "err": str(e)})
+        if u.path == "/api/cc/goal/execute":
+            if not CC_OK:
+                return self._send(200, {"ok": False, "err": CC_ERR})
+            try:
+                result = ORCHESTRATOR.execute_goal(
+                    payload.get("goal_id", ""),
+                )
+                return self._send(200, {"ok": True, "result": result.__dict__})
+            except Exception as e:
+                return self._send(200, {"ok": False, "err": str(e)})
+        if u.path == "/api/cc/goal/summary":
+            if not CC_OK:
+                return self._send(200, {"ok": False, "err": CC_ERR})
+            try:
+                summary = ORCHESTRATOR.get_execution_summary(
+                    payload.get("goal_id", ""),
+                )
+                return self._send(200, {"ok": True, "summary": summary})
+            except Exception as e:
+                return self._send(200, {"ok": False, "err": str(e)})
+        if u.path == "/api/cc/task/assign":
+            if not CC_OK:
+                return self._send(200, {"ok": False, "err": CC_ERR})
+            try:
+                ok = TASK_ENGINE.assign(
+                    payload.get("task_id", ""),
+                    payload.get("agent_id", ""),
+                    actor=payload.get("actor", "system"),
+                )
+                return self._send(200, {"ok": ok})
+            except Exception as e:
+                return self._send(200, {"ok": False, "err": str(e)})
+        if u.path == "/api/cc/task/complete":
+            if not CC_OK:
+                return self._send(200, {"ok": False, "err": CC_ERR})
+            try:
+                ok = TASK_ENGINE.complete(
+                    payload.get("task_id", ""),
+                    actual_output=payload.get("actual_output", ""),
+                    actor=payload.get("actor", "system"),
+                )
+                return self._send(200, {"ok": ok})
+            except Exception as e:
+                return self._send(200, {"ok": False, "err": str(e)})
+        if u.path == "/api/cc/run_cycle":
+            if not CC_OK:
+                return self._send(200, {"ok": False, "err": CC_ERR})
+            try:
+                duration = int(payload.get("duration_s", 30))
+                result = ORCHESTRATOR.run_cycle(duration_s=duration)
+                return self._send(200, {"ok": True, "result": result})
+            except Exception as e:
+                return self._send(200, {"ok": False, "err": str(e)})
+        if u.path == "/api/cc/memory/create":
+            if not CC_OK:
+                return self._send(200, {"ok": False, "err": CC_ERR})
+            try:
+                mid = MEMORY_ENGINE.create(
+                    content=payload.get("content", ""),
+                    layer=payload.get("layer", "global"),
+                    confidence=payload.get("confidence", 0.5),
+                    source=payload.get("source", ""),
+                    created_by=payload.get("created_by", "user"),
+                    related_goal=payload.get("related_goal"),
+                    related_task=payload.get("related_task"),
+                )
+                return self._send(200, {"ok": True, "memory_id": mid})
+            except Exception as e:
+                return self._send(200, {"ok": False, "err": str(e)})
+        if u.path == "/api/cc/approval/reject":
+            if not CC_OK:
+                return self._send(200, {"ok": False, "err": CC_ERR})
+            try:
+                ok = APPROVAL_ENGINE.reject(
+                    payload.get("approval_id", ""),
+                    rejector=payload.get("rejector", "user"),
                 )
                 return self._send(200, {"ok": ok})
             except Exception as e:

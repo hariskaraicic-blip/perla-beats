@@ -8,7 +8,7 @@
       "python -c \"import ast,glob; [ast.parse(open(f).read()) for f in glob.glob(chr(42)+chr(46)+chr(112)+chr(121)) if chr(95) not in f]\""
     ],
     "test": [
-      "python test_db.py && python test_phase1.py && python test_phase2.py && python test_phase3.py && python test_phase4.py && python test_phase6.py"
+      "python test_db.py && python test_phase1.py && python test_phase2.py && python test_phase3.py && python test_phase4.py && python test_phase5.py && python test_phase6.py"
     ],
     "start": "cmd /c \"C:\\Users\\DT User\\HERMES\\jarvis\\start_cc.bat\"",
     "teardown": [

@@ -1,5 +1,5 @@
 // /api/workers/[id] — POST executes a worker
-import { json, WORKER_CONFIGS, callNIM, callXAI, callMistral, extractContent } from "../_shared.js";
+import { json, WORKER_CONFIGS, callNIM, NIM_MODEL, callXAI, callMistral, extractContent } from "../_shared.js";
 
 export async function onRequest(context) {
   const { request, env, params } = context;
@@ -35,6 +35,29 @@ export async function onRequest(context) {
     { role: "user", content: skill ? `[Skill: ${skill}] ${task}` : task },
   ];
 
+  // Local-first: try JARVIS (:8765) before cloud
+  if (config.local_first) {
+    try {
+      const localResp = await fetch("http://127.0.0.1:8765/api/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          model: config.model_name, messages, max_tokens, temperature: 0.8,
+        }),
+        signal: AbortSignal.timeout(5000),
+      });
+      if (localResp.ok) {
+        const localJson = await localResp.json();
+        return json({
+          worker: workerId, worker_name: config.name, model: config.model_name,
+          provider: "local_jarvis",
+          response: extractContent(localJson),
+          usage: localJson.usage, timestamp: new Date().toISOString(),
+        });
+      }
+    } catch (_) { /* JARVIS unavailable, fall through to cloud */ }
+  }
+
   let r;
   if (config.provider === "nim") {
     r = await callNIM(env, config.model_name, messages, max_tokens);
@@ -49,9 +72,9 @@ export async function onRequest(context) {
   if (!r.ok) {
     const errText = await r.text();
 
-    // Fallback to NIM
+    // Fallback to NIM (use NIM model, not the failed provider's model)
     if (config.provider !== "nim" && env.NVIDIA_API_KEY) {
-      r = await callNIM(env, config.model_name, messages, max_tokens);
+      r = await callNIM(env, NIM_MODEL, messages, max_tokens);
       if (r.ok) {
         const j = await r.json();
         return json({
