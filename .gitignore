@@ -13,6 +13,13 @@ shop/beats/
 # Arhiva — ne povezan sa aktivnim dev-om
 chat_archive/
 
+# Hermes runtime — lokalni DB i cache
+CORE/command_center/*.db
+CORE/command_center/*.db-*
+CORE/command_center/*.db-shm
+CORE/command_center/*.db-wal
+CORE/state.json
+
 # OS
 .DS_Store
 Thumbs.db
