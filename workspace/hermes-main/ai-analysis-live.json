@@ -1,0 +1,96 @@
+{
+  "system": "DT User — Windows 10, GT 1030, 16GB RAM",
+  "timestamp": "2026-08-11T00:15:21.173924",
+  "top10_models": [
+    {
+      "rank": 1,
+      "name": "nvidia/llama-3.3-nemotron-super-49b-v1.5",
+      "provider": "NVIDIA NIM",
+      "speed": "40 RPM",
+      "use": "Deep reasoning, analysis"
+    },
+    {
+      "rank": 2,
+      "name": "claude-3-5-sonnet-20241022",
+      "provider": "Anthropic (cached)",
+      "speed": "Fast",
+      "use": "Code, writing, analysis"
+    },
+    {
+      "rank": 3,
+      "name": "deepseek-chat",
+      "provider": "DeepSeek API",
+      "speed": "100-200 t/s",
+      "use": "Code, analysis, translation"
+    },
+    {
+      "rank": 4,
+      "name": "mistralai/Mistral-Small-3-24B",
+      "provider": "Mistral AI",
+      "speed": "500 RPM",
+      "use": "Triage, generation, speed"
+    },
+    {
+      "rank": 5,
+      "name": "hermes3:3b",
+      "provider": "Ollama (local)",
+      "speed": "30-50 t/s",
+      "use": "Offline triage, filtering"
+    },
+    {
+      "rank": 6,
+      "name": "qwen2.5-coder:3b",
+      "provider": "Ollama",
+      "speed": "40-60 t/s",
+      "use": "Coding, debugging"
+    },
+    {
+      "rank": 7,
+      "name": "finalend/hermes-3-llama-3.1:8b-q4_K_M",
+      "provider": "Ollama (local)",
+      "speed": "15-25 t/s",
+      "use": "Complex offline reasoning"
+    },
+    {
+      "rank": 8,
+      "name": "grok-beta",
+      "provider": "xAI API (need key)",
+      "speed": "100+ t/s",
+      "use": "Analysis, creativity"
+    },
+    {
+      "rank": 9,
+      "name": "gpt-4o",
+      "provider": "OpenAI (need key)",
+      "speed": "100+ t/s",
+      "use": "General purpose"
+    },
+    {
+      "rank": 10,
+      "name": "kimi-latest",
+      "provider": "Kimi WebBridge (10086)",
+      "speed": "60-80 t/s",
+      "use": "Web automation, search"
+    }
+  ],
+  "new_agents": [
+    {
+      "name": "Nexa",
+      "model": "nvidia/llama-3.3-nemotron-super-49b-v1.5",
+      "role": "NVIDIA research specialist",
+      "rpm": 40
+    },
+    {
+      "name": "Loca",
+      "model": "hermes3:3b",
+      "role": "Local AI coordinator",
+      "rpm": "unlimited"
+    },
+    {
+      "name": "Cloudy",
+      "model": "claude-3-5-sonnet + deepseek-chat",
+      "role": "Multi-provider orchestrator",
+      "rpm": "500 aggregate"
+    }
+  ]
+}

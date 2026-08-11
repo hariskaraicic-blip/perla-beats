@@ -1,0 +1,26 @@
+# AI MASTER ANALIZA — KOMPLETAN IZVJEŠTAJ
+**Datum:** 2026-08-10 23:45
+
+## STATUS SERVISA
+✅ Hermes Agent (nvidia/llama-3.3-nemotron-super-49b-v1.5) — ONLINE
+✅ Ollama (4 lokalna modela) — Online na 127.0.0.1:11434
+✅ Odysseus (FastAPI) — Online na 127.0.0.1:7000
+✅ JARVIS (dashboard) — Online na 127.0.0.1:8765
+✅ Kimi WebBridge — Online na 127.0.0.1:10086 (/status=200)
+✅ NVIDIA NIM — VALID (40 RPM free)
+⚠️ Claude cache — 361MB bloat
+⚠️ Cursor cache — 739MB bloat
+❌ XAI_API_KEY — PRAZAN (generiši na console.x.ai)
+
+## 70 PREDLOGA ZA POBOŇENJE (10 po sistemu)
+Kompletan fajl: master_ai_improvement_final_20260810.md
+
+### CRITICAL AKCIJE:
+1. XAI_API_KEY — generiši na https://console.x.ai
+2. Cursor cache cleanup — 739MB cleanup (320MB CachedData, 322MB agent-cli x2)
+3. Claude cache cleanup — 361MB cleanup
+4. Ollama premesti na H: disk — 8.8GB slobodno na C:
+5. Telegram push setup — `hermes setup telegram`
+
+---
+**Kompletan report:** C:\Users\DT User\HERMES\reports\master_ai_improvement_final_20260810.md (8.6KB, 70 sugestija)
