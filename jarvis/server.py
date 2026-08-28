@@ -118,6 +118,23 @@ for name in PROJECTS:
         "path": os.path.join(HOME, "projects", "active", name),
     })
 
+# Simple in-memory cache for static files to avoid repeated disk reads.
+# Cache key: absolute path -> (mtime, content)
+STATIC_CACHE = {}
+
+def load_static(path, encoding="utf-8"):
+    try:
+        mtime = os.path.getmtime(path)
+        entry = STATIC_CACHE.get(path)
+        if entry and entry[0] == mtime:
+            return entry[1]
+        with open(path, encoding=encoding) as _f:
+            content = _f.read()
+        STATIC_CACHE[path] = (mtime, content)
+        return content
+    except Exception:
+        return None
+
 
 def disk_usage():
     out = {}
@@ -170,14 +187,13 @@ def open_target(target):
         subprocess.Popen([CHROME, f"--profile-directory={PROFILE}", target],
                          stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         return f"opened URL in Chrome: {target}"
-    # .exe — launch the program directly
+    # .exe — launch the program directly (full path)
     if target.endswith(".exe") and os.path.isfile(target):
         subprocess.Popen([target],
                          stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         return f"started program: {target}"
     # .exe by name (search in PATH or common dirs)
     if target.endswith(".exe"):
-        # Try to resolve via PATH
         import shutil as _sh
         resolved = _sh.which(target)
         if resolved:
@@ -196,7 +212,7 @@ class Handler(BaseHTTPRequestHandler):
     def log_message(self, *a):
         pass
 
-    def _send(self, code, body, ctype="application/json"):
+    def _send(self, code, body, ctype="application/json", extra_headers=None):
         if isinstance(body, (dict, list)):
             body = json.dumps(body, ensure_ascii=False)
         data = body.encode("utf-8") if isinstance(body, str) else body
@@ -204,6 +220,9 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("Content-Type", ctype + "; charset=utf-8")
         self.send_header("Content-Length", str(len(data)))
         self.send_header("Access-Control-Allow-Origin", "*")
+        if extra_headers:
+            for k, v in extra_headers.items():
+                self.send_header(k, v)
         self.end_headers()
         self.wfile.write(data)
 
@@ -211,12 +230,29 @@ class Handler(BaseHTTPRequestHandler):
         u = urlparse(self.path)
         if u.path in ("/", "/index.html"):
             try:
-                html = open(os.path.join(HERE, "dashboard.html"),
-                            encoding="utf-8").read()
+                p = os.path.join(HERE, "dashboard.html")
+                html = load_static(p) or open(p, encoding="utf-8").read()
             except Exception as e:
                 html = f"<h1>dashboard.html missing: {e}</h1>"
-            return self._send(200, html, "text/html")
+            return self._send(200, html, "text/html", extra_headers={"Cache-Control": "public, max-age=30"})
+        if u.path == "/mk2":
+            try:
+                p = os.path.join(HERE, "dashboard_mk2.html")
+                html = load_static(p) or open(p, encoding="utf-8").read()
+            except Exception as e:
+                html = f"<h1>dashboard_mk2.html missing: {e}</h1>"
+            return self._send(200, html, "text/html", extra_headers={"Cache-Control": "public, max-age=30"})
         if u.path == "/api/health":
+            import socket
+            def _check_port(host, port, timeout=2):
+                try:
+                    s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+                    s.settimeout(timeout)
+                    r = s.connect_ex((host, port))
+                    s.close()
+                    return r == 0
+                except Exception:
+                    return False
             d = {"ok": True, "service": "JARVIS",
                  "time": datetime.now().isoformat()}
             if VOICE_OK:
@@ -225,6 +261,31 @@ class Handler(BaseHTTPRequestHandler):
                                                and voice_mod._daemon.running)}
             else:
                 d["voice"] = {"ready": False, "err": globals().get("VOICE_ERR", "")}
+            # Odysseus :7000
+            d["odysseus"] = {"status": "up" if _check_port("127.0.0.1", 7000) else "down",
+                             "host": "127.0.0.1", "port": 7000}
+            # Kimi WebBridge :10086
+            d["kimi"] = {"status": "up" if _check_port("127.0.0.1", 10086) else "down",
+                         "host": "127.0.0.1", "port": 10086}
+            # CORE orchestrator — pid-file check
+            cc_pid = os.path.join(HOME, ".hermes", "gateway.pid")
+            d["core"] = {"status": "up" if os.path.isfile(cc_pid) else "down",
+                         "method": "pid_file",
+                         "pid_file": cc_pid}
+            # project_os
+            d["project_os"] = {"status": "up" if POS_OK else "down",
+                               "err": POS_ERR if not POS_OK else None}
+            # command_center
+            d["command_center"] = {"status": "up" if CC_OK else "down",
+                                   "err": CC_ERR if not CC_OK else None}
+            # overall
+            svc = d.get("voice", {}).get("ready", False) and \
+                  d["odysseus"]["status"] == "up" and \
+                  d["kimi"]["status"] == "up" and \
+                  d["core"]["status"] == "up" and \
+                  d["project_os"]["status"] == "up" and \
+                  d["command_center"]["status"] == "up"
+            d["overall"] = "healthy" if svc else "degraded"
             return self._send(200, d)
         if u.path == "/api/scan":
             return self._send(200, build_scan())
@@ -419,9 +480,9 @@ class Handler(BaseHTTPRequestHandler):
 
 
 def main():
-    srv = ThreadingHTTPServer(("127.0.0.1", PORT), Handler)
+    srv = ThreadingHTTPServer(("0.0.0.0", PORT), Handler)
     srv.daemon_threads = True
-    print(f"JARVIS on http://127.0.0.1:{PORT}")
+    print(f"JARVIS on http://0.0.0.0:{PORT}")
     srv.serve_forever()
 
 
